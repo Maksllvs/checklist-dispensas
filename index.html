@@ -1695,7 +1695,7 @@
                 } else {
                     renderBaseItemsTable();
                 }
-                alert(`✅ ${extractedItems.length} item(ns) extraído(s) com sucesso da Lista de Compras (incluindo valores unitários estimados)!`);
+                alert(`✅ ${extractedItems.length} item(ns) importado(s) com sucesso (Item, Cód. Ágilli, Cód. TCE, Descrição, Und. Medida e Quantidade).`);
             } catch (err) {
                 console.error(err);
                 alert('Erro ao ler o arquivo PDF: ' + err.message);
@@ -1716,22 +1716,36 @@
                 unitMax: 635
             };
 
-            const isNoise = (txt) => {
-                return /^Página:\s*\d+/i.test(txt) ||
+            const isHeaderOrMetaNoise = (txt) => {
+                return /^P[áa]gina:\s*\d+/i.test(txt) ||
                        /^PREFEITURA DE/i.test(txt) ||
-                       /^RONDONÓPOLIS/i.test(txt) ||
+                       /^RONDON[ÓO]POLIS/i.test(txt) ||
                        /^ESTADO DE MATO GROSSO/i.test(txt) ||
-                       /^Prefeitura Municipal de Rondonópolis/i.test(txt) ||
+                       /^Prefeitura Municipal de Rondon[óo]polis/i.test(txt) ||
                        /^Avenida Duque de Caxias/i.test(txt) ||
                        /^CNPJ\s*03\.347\.101/i.test(txt) ||
                        /^Telefone:\s*\(66\)/i.test(txt) ||
                        /^Lista de compras$/i.test(txt) ||
-                       /^Número:/i.test(txt) ||
+                       /^N[úu]mero:/i.test(txt) ||
                        /^Data:/i.test(txt) ||
-                       /^Situação:/i.test(txt) ||
+                       /^Situa[çc][ãa]o:/i.test(txt) ||
                        /^Estrutura administrativa:/i.test(txt) ||
-                       /^Descrição:/i.test(txt) ||
-                       /^Total:$/i.test(txt);
+                       /^Descri[çc][ãa]o:/i.test(txt);
+            };
+
+            const isFooterOrSignatureMarker = (txt) => {
+                return /^Total:?$/i.test(txt) ||
+                       /^Total\s+geral/i.test(txt) ||
+                       /^P[áa]gina/i.test(txt) ||
+                       /^Emitido\s+(em|por)/i.test(txt) ||
+                       /^Assinatura/i.test(txt) ||
+                       /^Secret[áa]ri[oa]/i.test(txt) ||
+                       /^Ordenador/i.test(txt) ||
+                       /^Respons[áa]vel/i.test(txt) ||
+                       /^CPF[:\s]/i.test(txt) ||
+                       /^Matr[íi]cula[:\s]/i.test(txt) ||
+                       /^_{4,}$/.test(txt) ||
+                       /^-{4,}$/.test(txt);
             };
 
             for (const pageData of pagesTokens) {
@@ -1758,12 +1772,18 @@
                     if (hEst && hTot) colBounds.unitMax = (hEst.x + hTot.x) / 2 + 5;
                 }
 
-                const footerToken = tokens.find(t => /^Total:$/i.test(t.str) || /^Página:/i.test(t.str));
-                const tableBottomY = footerToken ? footerToken.y + 4 : -Infinity;
+                // Encontra o limite inferior real da tabela (acima de "Total:", rodapé ou assinatura)
+                const candidateFooters = tokens.filter(t => t.y < tableTopY && isFooterOrSignatureMarker(t.str));
+                let tableBottomY = -Infinity;
+                if (candidateFooters.length > 0) {
+                    // Pega o marcador mais alto abaixo do cabeçalho (onde a tabela encerra ou entra em rodapé/assinatura)
+                    const highestFooterY = Math.max(...candidateFooters.map(t => t.y));
+                    tableBottomY = highestFooterY + 4;
+                }
 
                 const bodyTokens = tokens.filter(t => {
                     if (t.y >= tableTopY || t.y <= tableBottomY) return false;
-                    if (isNoise(t.str)) return false;
+                    if (isHeaderOrMetaNoise(t.str) || isFooterOrSignatureMarker(t.str)) return false;
                     if (/^(Sequ[êe]ncia|C[óo]digo|TCE|Itens|Unidade|Quantidade|Pre[çc]o|estimado|Valor|total)$/i.test(t.str)) return false;
                     return true;
                 });
@@ -1773,14 +1793,17 @@
                     .sort((a, b) => b.y - a.y);
 
                 if (!seqAnchors.length) {
-                    if (items.length > 0 && bodyTokens.length > 0) {
+                    // Só aproveita continuação de descrição se não houver indício de assinatura/rodapé abaixo
+                    if (items.length > 0 && bodyTokens.length > 0 && candidateFooters.length === 0) {
                         const extraDesc = bodyTokens
-                            .filter(t => t.x > colBounds.tceMax && t.x <= colBounds.descMax)
+                            .filter(t => t.x > colBounds.tceMax && t.x <= colBounds.descMax && !isFooterOrSignatureMarker(t.str))
                             .sort((a, b) => (Math.abs(b.y - a.y) > 3 ? b.y - a.y : a.x - b.x))
                             .map(t => t.str)
                             .join(' ');
-                        if (extraDesc) {
-                            items[items.length - 1].descricao = (items[items.length - 1].descricao + ' ' + extraDesc).replace(/\s+/g, ' ').trim();
+                        if (extraDesc && !isFooterOrSignatureMarker(extraDesc)) {
+                            items[items.length - 1].descricao = (items[items.length - 1].descricao + ' ' + extraDesc)
+                                .replace(/\s+/g, ' ')
+                                .trim();
                         }
                     }
                     continue;
@@ -1798,10 +1821,9 @@
 
                     const codTokens = rowTokens.filter(t => t.x > colBounds.seqMax && t.x <= colBounds.codMax);
                     const tceTokens = rowTokens.filter(t => t.x > colBounds.codMax && t.x <= colBounds.tceMax);
-                    const descTokens = rowTokens.filter(t => t.x > colBounds.tceMax && t.x <= colBounds.descMax);
+                    const descTokens = rowTokens.filter(t => t.x > colBounds.tceMax && t.x <= colBounds.descMax && !isFooterOrSignatureMarker(t.str));
                     const unidTokens = rowTokens.filter(t => t.x > colBounds.descMax && t.x <= colBounds.unidMax);
                     const qtdTokens = rowTokens.filter(t => t.x > colBounds.unidMax && t.x <= colBounds.qtdMax);
-                    const unitTokens = rowTokens.filter(t => t.x > colBounds.qtdMax && t.x <= colBounds.unitMax);
 
                     const sortReadingOrder = (arr) => arr.sort((a, b) => (Math.abs(b.y - a.y) > 3 ? b.y - a.y : a.x - b.x));
 
@@ -1809,9 +1831,7 @@
                     const codigoTce = sortReadingOrder(tceTokens).map(t => t.str).join('');
                     const descricao = sortReadingOrder(descTokens).map(t => t.str).join(' ').replace(/\s+/g, ' ').trim();
                     const unidade = sortReadingOrder(unidTokens).map(t => t.str).join(' ').trim() || 'Unidade';
-
                     const qtdRaw = sortReadingOrder(qtdTokens).map(t => t.str).join('');
-                    const unitRaw = sortReadingOrder(unitTokens).map(t => t.str).join('');
 
                     const parsedQtd = qtdRaw.trim() !== '' ? parseBRNumber(qtdRaw) : 1;
 
@@ -1823,7 +1843,7 @@
                         descricao,
                         unidade,
                         quantidade: isNaN(parsedQtd) ? 1 : parsedQtd,
-                        precoEstimado: parseBRNumber(unitRaw)
+                        precoEstimado: 0
                     });
                 }
             }
