@@ -136,17 +136,35 @@
         .dropdown-content button:hover{background:#f1f5f9;color:var(--primary)}
 
         .habilitacao-bloco{background:#f8fbff;border:2px dashed #b9d9f8;border-radius:12px;padding:16px;margin-top:14px;margin-bottom:18px;position:relative}
-        .habilitacao-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px}
+        .habilitacao-bloco.collapsed{padding-bottom:12px;background:#f4f8fd}
+        .habilitacao-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;gap:10px;flex-wrap:wrap}
+        .habilitacao-bloco.collapsed .habilitacao-header{margin-bottom:0;border-bottom:0;padding-bottom:0}
+        .habilitacao-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 220px}
         .habilitacao-header h4{margin:0;color:#0565c9;font-size:0.95rem}
+        .hab-summary-pill{font-size:0.74rem;color:var(--muted);font-weight:700;background:#eef6ff;padding:3px 9px;border-radius:999px;border:1px solid #d5e7fa}
+        .habilitacao-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+        .habilitacao-body.collapsed{display:none}
+        .btn-pull-company{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:5px 10px;font-size:0.75rem;border-radius:7px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+        .btn-pull-company:hover{background:#059669;color:#fff;border-color:#059669}
+        .btn-toggle-bloco{background:#e7f2ff;color:#0565c9;border:1px solid #bfdbfe;padding:5px 10px;font-size:0.75rem;border-radius:7px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+        .btn-toggle-bloco:hover{background:#0571ee;color:#fff;border-color:#0571ee}
+
         .company-inputs{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
         .company-field{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
         .company-field label{font-size:0.78rem;font-weight:750;color:var(--muted)}
         .company-field input{padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;outline:none;background:#fff}
         .company-field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(5,113,238,.10)}
-        .btn-remove-bloco{background:#feecec;color:#b91c1c;padding:5px 10px;font-size:0.75rem;border-radius:6px}
+        .btn-remove-bloco{background:#feecec;color:#b91c1c;padding:5px 10px;font-size:0.75rem;border-radius:7px;font-weight:800}
         .btn-remove-bloco:hover{background:#fecaca}
         .btn-add-bloco{background:#e0f2fe;color:#0369a1;padding:8px 14px;font-size:0.82rem;border-radius:8px;margin-top:8px;font-weight:800;border:1px solid #bae6fd;display:inline-flex;align-items:center;gap:6px}
         .btn-add-bloco:hover{background:#bae6fd}
+
+        .pick-company-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+        .pick-company-item{border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:#f8fbff;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;transition:.16s;text-align:left;width:100%}
+        .pick-company-item:hover{border-color:var(--primary);background:#eef7ff;transform:translateY(-1px)}
+        .pick-company-name{font-size:0.88rem;font-weight:850;color:#19324a}
+        .pick-company-meta{font-size:0.75rem;color:var(--muted);margin-top:2px}
+        .pick-company-badge{background:#dcfce7;color:#15803d;font-size:0.72rem;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
 
         .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,0.55);z-index:1000;justify-content:center;align-items:center;padding:16px}
         .modal-overlay.show{display:flex}
@@ -363,6 +381,23 @@
                 </label>
             </div>
             <ul class="history-list" id="history-list"></ul>
+        </div>
+    </div>
+
+    <!-- Modal: Selecionar Empresa das Propostas -->
+    <div id="pick-proposal-company-modal" class="modal-overlay">
+        <div class="modal-card wide">
+            <div class="modal-header">
+                <h3 id="pick-company-modal-title">📥 Puxar Empresa das Propostas</h3>
+                <button type="button" class="modal-close" onclick="closePickCompanyModal()">✕</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--muted);margin-top:-6px;margin-bottom:12px;">
+                Selecione uma empresa cadastrada nas propostas para preencher automaticamente a Razão Social e o CNPJ:
+            </p>
+            <div id="pick-company-list" class="pick-company-list"></div>
+            <div class="modal-actions">
+                <button type="button" style="background:#e2e8f0;color:#334155;" onclick="closePickCompanyModal()">Cancelar</button>
+            </div>
         </div>
     </div>
 
@@ -885,6 +920,7 @@
 
         let currentEditingId = null;
         let habilitacaoInstancesCount = 0;
+        let activePickBlocoEl = null;
         let activePubRecordId = null;
         let currentStatusFilter = 'Todos';
 
@@ -1280,7 +1316,10 @@
             addHabBtn.type = 'button';
             addHabBtn.className = 'btn-add-bloco';
             addHabBtn.innerHTML = '＋ Adicionar Outra Empresa Vencedora';
-            addHabBtn.onclick = () => addHabilitacaoBloco(habContainer, null, savedRecord);
+            addHabBtn.onclick = () => {
+                addHabilitacaoBloco(habContainer, null, savedRecord);
+                reindexHabilitacaoBlocos();
+            };
             container.appendChild(addHabBtn);
 
             if (savedRecord && savedRecord.habilitacaoBlocos && savedRecord.habilitacaoBlocos.length > 0) {
@@ -1294,6 +1333,7 @@
                 }
                 addHabilitacaoBloco(habContainer, migratedBloco, savedRecord);
             }
+            reindexHabilitacaoBlocos();
 
             const finalBlock = finalSectionData;
             const finalSectionTitle = document.createElement('h3');
@@ -1306,6 +1346,51 @@
             });
         }
 
+        function setHabilitacaoCollapsed(blocoDiv, collapsed) {
+            const bodyDiv = blocoDiv.querySelector('.habilitacao-body');
+            const toggleBtn = blocoDiv.querySelector('.btn-toggle-bloco');
+            blocoDiv.dataset.collapsed = collapsed ? 'true' : 'false';
+            blocoDiv.classList.toggle('collapsed', collapsed);
+            if (bodyDiv) bodyDiv.classList.toggle('collapsed', collapsed);
+            if (toggleBtn) {
+                toggleBtn.innerHTML = collapsed ? '🔼 Expandir' : '🔽 Recolher';
+                toggleBtn.title = collapsed ? 'Expandir documentos desta empresa' : 'Recolher documentos desta empresa';
+            }
+            updateHabilitacaoSummary(blocoDiv);
+        }
+
+        function toggleHabilitacaoBloco(blocoDiv) {
+            const isCollapsed = blocoDiv.dataset.collapsed === 'true';
+            setHabilitacaoCollapsed(blocoDiv, !isCollapsed);
+        }
+
+        function updateHabilitacaoSummary(blocoDiv) {
+            const pill = blocoDiv.querySelector('.hab-summary-pill');
+            if (!pill) return;
+            const nome = (blocoDiv.querySelector('.hab-empresa-nome')?.value || '').trim();
+            const cnpj = (blocoDiv.querySelector('.hab-empresa-cnpj')?.value || '').trim();
+            const parts = [];
+            if (nome) parts.push(nome);
+            if (cnpj) parts.push(cnpj);
+            pill.textContent = parts.length ? parts.join(' • ') : 'Sem empresa preenchida';
+        }
+
+        function reindexHabilitacaoBlocos() {
+            const habContainer = document.getElementById('habilitacao-container');
+            if (!habContainer) return;
+            const blocos = Array.from(habContainer.querySelectorAll('.habilitacao-bloco'));
+            blocos.forEach((blocoDiv, idx) => {
+                blocoDiv.dataset.blocoIndex = idx;
+                const titleEl = blocoDiv.querySelector('.habilitacao-header h4');
+                if (titleEl) titleEl.textContent = `Empresa Vencedora #${idx + 1}`;
+                const removeBtn = blocoDiv.querySelector('.btn-remove-bloco');
+                if (removeBtn) {
+                    removeBtn.style.display = blocos.length > 1 ? 'inline-flex' : 'none';
+                }
+                updateHabilitacaoSummary(blocoDiv);
+            });
+        }
+
         function addHabilitacaoBloco(habContainer, blocoData = null, savedRecord = null) {
             const blocoIndex = habilitacaoInstancesCount++;
             const blocoDiv = document.createElement('div');
@@ -1315,19 +1400,52 @@
             const headerDiv = document.createElement('div');
             headerDiv.className = 'habilitacao-header';
 
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'habilitacao-title-wrap';
+
             const blocoTitle = document.createElement('h4');
             blocoTitle.textContent = `Empresa Vencedora #${blocoIndex + 1}`;
-            headerDiv.appendChild(blocoTitle);
+            titleWrap.appendChild(blocoTitle);
 
-            if (habContainer.children.length > 0) {
-                const removeBtn = document.createElement('button');
-                removeBtn.type = 'button';
-                removeBtn.className = 'btn-remove-bloco';
-                removeBtn.textContent = '✕ Remover Empresa';
-                removeBtn.onclick = () => { blocoDiv.remove(); };
-                headerDiv.appendChild(removeBtn);
-            }
+            const summaryPill = document.createElement('span');
+            summaryPill.className = 'hab-summary-pill';
+            titleWrap.appendChild(summaryPill);
+
+            headerDiv.appendChild(titleWrap);
+
+            const controlsDiv = document.createElement('div');
+            controlsDiv.className = 'habilitacao-controls';
+
+            const pullBtn = document.createElement('button');
+            pullBtn.type = 'button';
+            pullBtn.className = 'btn-pull-company';
+            pullBtn.innerHTML = '📥 Puxar da Proposta';
+            pullBtn.title = 'Puxar Nome (Razão Social) e CNPJ de uma empresa lançada nas propostas';
+            pullBtn.onclick = () => pullCompanyFromProposals(blocoDiv);
+            controlsDiv.appendChild(pullBtn);
+
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'btn-toggle-bloco';
+            toggleBtn.innerHTML = '🔽 Recolher';
+            toggleBtn.onclick = () => toggleHabilitacaoBloco(blocoDiv);
+            controlsDiv.appendChild(toggleBtn);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn-remove-bloco';
+            removeBtn.textContent = '✕ Remover';
+            removeBtn.onclick = () => {
+                blocoDiv.remove();
+                reindexHabilitacaoBlocos();
+            };
+            controlsDiv.appendChild(removeBtn);
+
+            headerDiv.appendChild(controlsDiv);
             blocoDiv.appendChild(headerDiv);
+
+            const bodyDiv = document.createElement('div');
+            bodyDiv.className = 'habilitacao-body';
 
             const inputsDiv = document.createElement('div');
             inputsDiv.className = 'company-inputs';
@@ -1335,23 +1453,101 @@
             const nameField = document.createElement('div');
             nameField.className = 'company-field';
             nameField.innerHTML = `<label>Nome da Empresa:</label><input type="text" class="hab-empresa-nome" placeholder="Razão social da empresa..." value="${escapeHTML(blocoData ? blocoData.empresaNome : '')}">`;
+            const nameInput = nameField.querySelector('input');
+            nameInput.addEventListener('input', () => updateHabilitacaoSummary(blocoDiv));
             inputsDiv.appendChild(nameField);
 
             const cnpjField = document.createElement('div');
             cnpjField.className = 'company-field';
             cnpjField.innerHTML = `<label>CNPJ:</label><input type="text" class="hab-empresa-cnpj" placeholder="00.000.000/0000-00" maxlength="18" inputmode="numeric" value="${escapeHTML(blocoData ? blocoData.empresaCnpj : '')}">`;
             const cnpjInput = cnpjField.querySelector('input');
-            cnpjInput.addEventListener('input', () => maskCNPJInput(cnpjInput));
+            cnpjInput.addEventListener('input', () => {
+                maskCNPJInput(cnpjInput);
+                updateHabilitacaoSummary(blocoDiv);
+            });
             inputsDiv.appendChild(cnpjField);
 
-            blocoDiv.appendChild(inputsDiv);
+            bodyDiv.appendChild(inputsDiv);
 
             habilitacaoItemsData.forEach((item, itemIndex) => {
                 const uniqueId = `hab_${blocoIndex}_i${itemIndex}`;
-                renderItemRow(blocoDiv, item, uniqueId, true, 'date-status', savedRecord, blocoIndex, itemIndex);
+                renderItemRow(bodyDiv, item, uniqueId, true, 'date-status', savedRecord, blocoIndex, itemIndex);
             });
 
+            blocoDiv.appendChild(bodyDiv);
             habContainer.appendChild(blocoDiv);
+
+            setHabilitacaoCollapsed(blocoDiv, Boolean(blocoData && blocoData.collapsed));
+        }
+
+        function applyCompanyToBloco(blocoDiv, empresaNome, empresaCnpj) {
+            const nameInput = blocoDiv.querySelector('.hab-empresa-nome');
+            const cnpjInput = blocoDiv.querySelector('.hab-empresa-cnpj');
+            if (nameInput) nameInput.value = empresaNome || '';
+            if (cnpjInput) {
+                cnpjInput.value = empresaCnpj || '';
+                maskCNPJInput(cnpjInput);
+            }
+            setHabilitacaoCollapsed(blocoDiv, false);
+            updateHabilitacaoSummary(blocoDiv);
+        }
+
+        function pullCompanyFromProposals(blocoDiv) {
+            const candidates = (currentProposals || []).filter(p => (p.empresaNome || '').trim() !== '');
+            if (!candidates.length) {
+                alert('Nenhuma empresa foi lançada em "Propostas Recebidas" ainda.\n\nCadastre uma proposta primeiro na seção 2 (Superintendência de Compras e Licitação) para puxar os dados daqui.');
+                return;
+            }
+
+            if (candidates.length === 1) {
+                applyCompanyToBloco(blocoDiv, candidates[0].empresaNome, candidates[0].empresaCnpj);
+                return;
+            }
+
+            activePickBlocoEl = blocoDiv;
+            const rankMap = new Map();
+            if (currentProposalItems.length > 0) {
+                const { ranking } = computeGlobalRanking();
+                ranking.forEach((r, idx) => {
+                    rankMap.set(r.id, { pos: idx + 1, totalGlobal: r.totalGlobal });
+                });
+            }
+
+            const titleEl = document.getElementById('pick-company-modal-title');
+            const blocoNum = Number(blocoDiv.dataset.blocoIndex || 0) + 1;
+            titleEl.textContent = `📥 Puxar Empresa para Empresa Vencedora #${blocoNum}`;
+
+            const listEl = document.getElementById('pick-company-list');
+            listEl.innerHTML = candidates.map(p => {
+                const rankInfo = rankMap.get(p.id);
+                const badgeText = rankInfo && rankInfo.totalGlobal > 0
+                    ? `${rankInfo.pos}º Global • ${formatBRL(rankInfo.totalGlobal)}`
+                    : 'Proposta lançada';
+                return `
+                    <button type="button" class="pick-company-item" onclick="selectPickedProposalCompany('${p.id}')">
+                        <div>
+                            <div class="pick-company-name">${escapeHTML(p.empresaNome)}</div>
+                            <div class="pick-company-meta">CNPJ: ${escapeHTML(p.empresaCnpj || 'Não informado')}</div>
+                        </div>
+                        <span class="pick-company-badge">${escapeHTML(badgeText)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('pick-proposal-company-modal').classList.add('show');
+        }
+
+        function selectPickedProposalCompany(proposalId) {
+            const found = (currentProposals || []).find(p => p.id === proposalId);
+            if (found && activePickBlocoEl) {
+                applyCompanyToBloco(activePickBlocoEl, found.empresaNome, found.empresaCnpj);
+            }
+            closePickCompanyModal();
+        }
+
+        function closePickCompanyModal() {
+            document.getElementById('pick-proposal-company-modal').classList.remove('show');
+            activePickBlocoEl = null;
         }
 
         function renderItemRow(container, item, inputId, hasObservation, type, savedSource, blocoIndex = null, itemIndex = null) {
@@ -1772,11 +1968,9 @@
                     if (hEst && hTot) colBounds.unitMax = (hEst.x + hTot.x) / 2 + 5;
                 }
 
-                // Encontra o limite inferior real da tabela (acima de "Total:", rodapé ou assinatura)
                 const candidateFooters = tokens.filter(t => t.y < tableTopY && isFooterOrSignatureMarker(t.str));
                 let tableBottomY = -Infinity;
                 if (candidateFooters.length > 0) {
-                    // Pega o marcador mais alto abaixo do cabeçalho (onde a tabela encerra ou entra em rodapé/assinatura)
                     const highestFooterY = Math.max(...candidateFooters.map(t => t.y));
                     tableBottomY = highestFooterY + 4;
                 }
@@ -1793,7 +1987,6 @@
                     .sort((a, b) => b.y - a.y);
 
                 if (!seqAnchors.length) {
-                    // Só aproveita continuação de descrição se não houver indício de assinatura/rodapé abaixo
                     if (items.length > 0 && bodyTokens.length > 0 && candidateFooters.length === 0) {
                         const extraDesc = bodyTokens
                             .filter(t => t.x > colBounds.tceMax && t.x <= colBounds.descMax && !isFooterOrSignatureMarker(t.str))
@@ -3117,6 +3310,7 @@
             blocosElements.forEach((blocoEl, blocoIndex) => {
                 const empresaNome = blocoEl.querySelector('.hab-empresa-nome').value;
                 const empresaCnpj = blocoEl.querySelector('.hab-empresa-cnpj').value;
+                const collapsed = blocoEl.dataset.collapsed === 'true';
                 const itens = {};
                 const datas = {};
                 const observacoes = {};
@@ -3136,7 +3330,7 @@
                     }
                 });
 
-                habilitacaoBlocos.push({ empresaNome, empresaCnpj, itens, datas, observacoes });
+                habilitacaoBlocos.push({ empresaNome, empresaCnpj, collapsed, itens, datas, observacoes });
             });
 
             const existingStatus = existingRecord?.status || 'Em andamento';
@@ -3459,6 +3653,7 @@
                     d.classList.remove('show');
                 });
             }
+            if (event.target === document.getElementById('pick-proposal-company-modal')) closePickCompanyModal();
             if (event.target === document.getElementById('dotacao-modal')) closeDotacaoModal();
             if (event.target === document.getElementById('pub-modal')) closePubModal();
             if (event.target === document.getElementById('add-quote-modal')) closeAddQuoteModal();
