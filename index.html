@@ -197,7 +197,7 @@
         .pub-yellow{background:#fef3c7;color:#b45309}
         .pub-red{background:#fee2e2;color:#b91c1c}
 
-        .quote-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+        .quote-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
         .quote-stat-box{padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);text-align:center}
         .quote-stat-box strong{display:block;font-size:1.25rem;margin-bottom:2px}
         .quote-stat-box span{font-size:0.73rem;font-weight:700;color:var(--muted)}
@@ -262,6 +262,43 @@
         .mini-rank-table th{color:var(--muted);font-weight:750;font-size:0.73rem}
         .mini-rank-table tr.winner-row td{background:#f0fdf4;font-weight:750;color:#14532d}
 
+        .quote-card.nodate{border-left:4px solid #94a3b8;background:#f8fafc}
+        .qbadge-nodate{background:#e2e8f0;color:#475569}
+        .stat-nodate strong{color:#64748b}
+        .tbl-input.price-outlier{border-color:#f59e0b;background:#fffbeb}
+        .avg-warn{display:block;font-size:.66rem;color:#b45309;font-weight:800;margin-top:3px;white-space:normal}
+        .tie-badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:800;margin-left:6px}
+        .tie-banner{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.82rem;font-weight:700;line-height:1.4}
+        .q-edit-btn{background:#e0f2fe;color:#0369a1;padding:1px 5px;font-size:.65rem;border-radius:4px}
+        .q-status-mini{font-size:.64rem;font-weight:800;margin-bottom:3px}
+        .panel-processo{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+        .panel-title{font-size:.86rem;font-weight:850;color:#075da9;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+        .panel-title small{font-weight:600;color:var(--muted);font-size:.72rem}
+        .panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:6px}
+        .panel-box{background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+        .panel-box span{font-size:.7rem;font-weight:750;color:var(--muted)}
+        .panel-box strong{font-size:1.02rem;color:#19324a}
+        .panel-box small{font-size:.68rem;color:var(--muted)}
+        .panel-alert{margin-top:6px;padding:7px 10px;border-radius:8px;font-size:.78rem;font-weight:650;line-height:1.4}
+        .panel-alert.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+        .panel-alert.ok{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+        .panel-alert.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+        .panel-alert.danger{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+        .pub-info{font-size:.8rem;font-weight:700;padding:8px 10px;border-radius:8px;background:#f1f5f9;color:#475569;line-height:1.4}
+        .pub-info.ok{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+        .pub-info.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+        .user-area{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px;font-size:.74rem;color:var(--muted);flex-wrap:wrap}
+        .user-area button{padding:4px 10px;font-size:.72rem;background:#f1f5f9;color:#334155;border-radius:7px}
+        .backup-hint{font-size:.72rem;color:var(--muted);margin:-4px 0 8px;font-weight:650}
+        .backup-hint.warn{color:#b45309}
+        .auth-overlay{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(180deg,#eef6ff 0,#f2f7f5 100%)}
+        .auth-overlay.hidden{display:none}
+        .auth-card{background:#fff;border:1px solid #e2eaf2;border-radius:18px;box-shadow:var(--shadow);width:100%;max-width:400px;padding:26px;overflow:hidden}
+        .auth-card h2{margin:12px 0 4px}
+        .auth-card p{font-size:.82rem;color:var(--muted);margin:0 0 16px;line-height:1.4}
+        .login-erro{color:#b91c1c;font-size:.8rem;font-weight:700;min-height:18px;margin-bottom:8px}
+        .link-btn{background:none;color:var(--primary);font-weight:700;font-size:.8rem;padding:10px 0 0;width:100%}
+
         @media(max-width:960px){
             body{padding:12px}
             .brand-content{align-items:flex-start;flex-direction:column}
@@ -286,7 +323,7 @@
                 <div class="brand-mark">R</div>
                 <div><div class="brand-city">PREFEITURA DE RONDONÓPOLIS</div><div class="brand-sub">Compromisso com a mudança</div></div>
             </div>
-            <div class="semagi"><strong>SEMAGI</strong><span>Secretaria Municipal de Administração, Gestão de Pessoas e Inovação</span></div>
+            <div class="semagi"><strong>SEMAGI</strong><span>Secretaria Municipal de Administração, Gestão de Pessoas e Inovação</span><div class="user-area" id="user-area" style="display:none"><span>👤 <span id="user-email"></span></span><button type="button" onclick="logout()">Sair</button></div></div>
         </div>
     </header>
 
@@ -302,7 +339,7 @@
                     </div>
                     <div class="protocolo-field">
                         <label for="doc-secretaria">🏛️ Secretaria Demandante</label>
-                        <select id="doc-secretaria" class="secretaria-select">
+                        <select id="doc-secretaria" class="secretaria-select" onchange="renderValuePanel()">
                             <option value="">Selecione...</option>
                             <option value="SEGOV">SEGOV</option>
                             <option value="SEMAGI">SEMAGI</option>
@@ -319,12 +356,22 @@
                             <option value="SETRACI">SETRACI</option>
                         </select>
                     </div>
+                    <div class="protocolo-field">
+                        <label for="doc-inciso">⚖️ Enquadramento</label>
+                        <select id="doc-inciso" class="secretaria-select" style="width:260px" onchange="renderValuePanel()">
+                            <option value="">Selecione...</option>
+                            <option value="I">Art. 75, I — Obras/serv. engenharia/manut. veículos</option>
+                            <option value="II">Art. 75, II — Compras e outros serviços</option>
+                        </select>
+                    </div>
                     <button type="button" class="observation-toggle" id="proto-obs-btn" onclick="toggleProtocoloObs()">📝 Observação</button>
                     <div class="observation-wrapper hidden" id="proto-obs-wrapper">
                         <textarea id="doc-protocolo-obs" class="observation-input" placeholder="Digite uma observação para o protocolo..."></textarea>
                     </div>
                 </div>
             </div>
+
+            <div id="value-panel" class="panel-processo"></div>
 
             <div id="form-content"></div>
 
@@ -379,7 +426,9 @@
                     📥 Importar Histórico (JSON)
                     <input type="file" id="import-history-json-input" accept=".json,application/json" style="display:none" onchange="importHistoryToFirebase(event)">
                 </label>
+                <button type="button" class="btn-import-cloud" onclick="exportHistoryJSON()">📤 Exportar Backup (JSON)</button>
             </div>
+            <div class="backup-hint" id="backup-hint"></div>
             <ul class="history-list" id="history-list"></ul>
         </div>
     </div>
@@ -430,6 +479,7 @@
                 <span>Valor Total das Dotações (<span id="dotacao-total-itens">0</span>):</span>
                 <strong id="dotacao-total-valor">R$ 0,00</strong>
             </div>
+            <div id="dotacao-compare"></div>
 
             <div class="modal-actions">
                 <button type="button" style="background:var(--primary);color:#fff;" onclick="closeDotacaoModal()">Concluir</button>
@@ -447,12 +497,16 @@
             <p id="pub-modal-title" style="font-size:0.85rem;color:var(--muted);margin-top:-6px;margin-bottom:14px;"></p>
             <div class="modal-field">
                 <label>Data de Início:</label>
-                <input type="date" id="pub-start-date">
+                <input type="date" id="pub-start-date" oninput="updatePubInfo()" onchange="updatePubInfo()">
             </div>
             <div class="modal-field">
                 <label>Data de Término:</label>
-                <input type="date" id="pub-end-date">
+                <div style="display:flex;gap:6px;">
+                    <input type="date" id="pub-end-date" style="flex:1" oninput="updatePubInfo()" onchange="updatePubInfo()">
+                    <button type="button" class="history-btn" style="background:#eef7ff;color:#0565c9;border:1px solid #b9d9f8;white-space:nowrap;" onclick="autoFillPubEnd()" title="Preenche o término com o prazo mínimo do art. 75, §3º">+3 dias úteis</button>
+                </div>
             </div>
+            <div id="pub-info" class="pub-info"></div>
             <div class="modal-actions">
                 <button type="button" class="history-btn" style="background:#e2e8f0;color:#334155;" onclick="closePubModal()">Cancelar</button>
                 <button type="button" class="history-btn" style="background:var(--primary);color:#fff;" onclick="savePubDates()">Salvar Publicação</button>
@@ -464,7 +518,7 @@
     <div id="add-quote-modal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-header">
-                <h3>➕ Adicionar Cotação (Pública ou Privada)</h3>
+                <h3 id="add-quote-modal-title">➕ Adicionar Cotação (Pública ou Privada)</h3>
                 <button type="button" class="modal-close" onclick="closeAddQuoteModal()">✕</button>
             </div>
 
@@ -508,7 +562,7 @@
             </div>
             <div class="modal-actions">
                 <button type="button" style="background:#e2e8f0;color:#334155;" onclick="closeAddQuoteModal()">Fechar</button>
-                <button type="button" style="background:#eef7ff;color:#0565c9;border:1px solid #b9d9f8;" onclick="addQuote(true)">Salvar e Adicionar Outra</button>
+                <button type="button" id="btn-quote-save-another" style="background:#eef7ff;color:#0565c9;border:1px solid #b9d9f8;" onclick="addQuote(true)">Salvar e Adicionar Outra</button>
                 <button type="button" style="background:var(--primary);color:#fff;" onclick="addQuote(false)">Salvar Cotação</button>
             </div>
         </div>
@@ -552,6 +606,14 @@
                     <button type="button" style="background:#eef7ff;color:#0565c9;border:1px solid #b9d9f8;padding:9px 13px;font-size:0.79rem;" onclick="addQuoteColumnFromMatrix()">
                         ＋ Adicionar Coluna de Cotação
                     </button>
+                    <label style="font-size:0.76rem;font-weight:800;color:#075da9;display:flex;align-items:center;gap:6px;">
+                        Metodologia:
+                        <select id="quote-method-select" class="secretaria-select" style="width:150px;padding:7px 8px;" onchange="setQuoteMethod(this.value)">
+                            <option value="media">Média</option>
+                            <option value="mediana">Mediana</option>
+                            <option value="menor">Menor preço</option>
+                        </select>
+                    </label>
                 </div>
             </div>
 
@@ -565,7 +627,8 @@
             <div class="table-footer-bar">
                 <button type="button" style="background:#e0f2fe;color:#0369a1;padding:8px 13px;font-size:0.78rem;" onclick="addItemRowFromQuotesMatrix()">＋ Adicionar Item Manualmente</button>
                 <div style="font-size:0.95rem;font-weight:900;color:#075da9;">
-                    Valor Total Geral (Soma das Médias × Quantidades): <span id="quotes-matrix-grand-total">R$ 0,00</span>
+                    Valor Total Estimado (Preço de referência × Quantidade): <span id="quotes-matrix-grand-total">R$ 0,00</span>
+                    <div id="quotes-matrix-limit-alert" style="font-size:.78rem;margin-top:4px;"></div>
                 </div>
             </div>
 
@@ -715,13 +778,43 @@
         </div>
     </div>
 
-    <!-- Firebase Firestore -->
+    <!-- Tela de login (acesso restrito) -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="brand-stripe" style="margin:-26px -26px 18px;"></div>
+            <div class="brand-mark">R</div>
+            <h2>Checklist — Ordem de Dispensa</h2>
+            <div id="auth-checking" style="font-size:.85rem;color:var(--muted);padding:8px 0;">⏳ Verificando acesso...</div>
+            <form id="auth-form" style="display:none" onsubmit="event.preventDefault(); doLogin();">
+                <p>Acesso restrito à equipe. Entre com o e-mail e a senha cadastrados pelo administrador.</p>
+                <div class="modal-field">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" autocomplete="username" required>
+                </div>
+                <div class="modal-field">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" autocomplete="current-password" required>
+                </div>
+                <div id="login-erro" class="login-erro"></div>
+                <button type="submit" class="btn-save" id="btn-login" style="width:100%">Entrar</button>
+                <button type="button" class="link-btn" onclick="doResetPassword()">Esqueci minha senha</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase (Auth + Firestore) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
-            getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy
+            getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+            collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import {
+            getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+        // A configuração do Firebase é pública por natureza. A proteção dos dados vem do LOGIN
+        // e das REGRAS do Firestore (arquivo firestore.rules), não de esconder estas chaves.
         const firebaseConfig = {
             apiKey: "AIzaSyCAPYyVcSPwI30-VWHDKQkJJikvb2k5SJQ",
             authDomain: "checklist-semagi.firebaseapp.com",
@@ -732,89 +825,214 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const dispensasRef = collection(db, "dispensas_checklist");
+
+        // Cache local (offline): o sistema continua funcionando se a internet cair.
+        let db;
+        try {
+            db = initializeFirestore(app, {
+                localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+            });
+        } catch (e) {
+            console.warn('Cache offline indisponível neste navegador. Usando modo padrão.', e);
+            db = getFirestore(app);
+        }
+
+        const auth = getAuth(app);
+        const COLLECTION_NAME = "dispensas_checklist";
+        const dispensasRef = collection(db, COLLECTION_NAME);
 
         window.cloudHistory = [];
+        window.currentUserEmail = '';
+        let unsubscribeSnapshot = null;
         let isInitialLoad = true;
         let isHandlingRemoteUpdate = false;
         let isSavingSilently = false;
         let hasAlertedClosingToday = false;
 
-        const q = query(dispensasRef, orderBy("createdAt", "desc"));
-        onSnapshot(q, (snapshot) => {
-            const newHistory = snapshot.docs.map(d => ({
-                id: d.id,
-                ...d.data()
-            }));
-
-            window.cloudHistory = newHistory;
-
+        function setBadge(extraClass, text) {
             const badge = document.getElementById('cloud-status-badge');
-            if (badge) {
-                badge.className = 'cloud-status';
-                badge.textContent = '☁️ Sincronizado';
-            }
+            if (!badge) return;
+            badge.className = 'cloud-status' + (extraClass ? ' ' + extraClass : '');
+            badge.textContent = text;
+        }
 
-            if (typeof window.renderHistory === 'function') {
-                window.renderHistory();
-            }
+        function startSync() {
+            if (unsubscribeSnapshot) return;
+            isInitialLoad = true;
+            setBadge('connecting', '⏳ Conectando...');
+            const q = query(dispensasRef, orderBy("createdAt", "desc"));
 
-            if (!hasAlertedClosingToday && typeof window.checkClosingPublications === 'function') {
-                hasAlertedClosingToday = true;
-                window.checkClosingPublications();
-            }
+            unsubscribeSnapshot = onSnapshot(q, { includeMetadataChanges: true }, (snapshot) => {
+                window.cloudHistory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
 
-            if (isInitialLoad) {
-                isInitialLoad = false;
-                return;
-            }
+                const pending = snapshot.metadata.hasPendingWrites;
+                if (snapshot.metadata.fromCache) {
+                    setBadge('connecting', pending ? '📴 Offline — alterações pendentes' : '📴 Offline (dados locais)');
+                } else {
+                    setBadge('', pending ? '⏳ Enviando...' : '☁️ Sincronizado');
+                }
 
-            if (isHandlingRemoteUpdate || isSavingSilently) {
-                return;
-            }
+                if (typeof window.renderHistory === 'function') window.renderHistory();
 
-            const remoteAddedDocs = snapshot.docChanges().filter(
-                change => change.type === "added" && !change.doc.metadata.hasPendingWrites
-            );
+                // Detecção de mudanças de outros usuários só com dados confirmados pelo servidor
+                if (snapshot.metadata.fromCache) return;
 
-            if (remoteAddedDocs.length > 0) {
-                isHandlingRemoteUpdate = true;
-                setTimeout(async () => {
-                    try {
-                        const shouldSaveAndReload = confirm(
-                            "🔄 Uma nova dispensa foi adicionada no sistema por outro usuário!\n\nDeseja salvar o seu progresso atual e reiniciar a página para carregar as modificações?"
-                        );
+                if (!hasAlertedClosingToday && typeof window.checkClosingPublications === 'function') {
+                    hasAlertedClosingToday = true;
+                    window.checkClosingPublications();
+                }
 
-                        if (shouldSaveAndReload) {
-                            if (typeof window.saveDataSilently === 'function') {
-                                isSavingSilently = true;
-                                try {
-                                    await window.saveDataSilently();
-                                } finally {
-                                    isSavingSilently = false;
-                                }
-                            }
-                            window.location.reload();
+                if (isInitialLoad) {
+                    isInitialLoad = false;
+                    return;
+                }
+
+                const changes = snapshot.docChanges();
+
+                if (!isSavingSilently) {
+                    changes.forEach(change => {
+                        if (change.doc.metadata.hasPendingWrites) return;
+                        if (change.type === 'modified' && typeof window.onRemoteRecordModified === 'function') {
+                            window.onRemoteRecordModified(change.doc.id, change.doc.data());
                         }
-                    } finally {
-                        isHandlingRemoteUpdate = false;
-                    }
-                }, 50);
+                        if (change.type === 'removed' && typeof window.onRemoteRecordRemoved === 'function') {
+                            window.onRemoteRecordRemoved(change.doc.id);
+                        }
+                    });
+                }
+
+                if (isHandlingRemoteUpdate || isSavingSilently) return;
+
+                const remoteAddedDocs = changes.filter(
+                    change => change.type === "added" && !change.doc.metadata.hasPendingWrites
+                );
+
+                if (remoteAddedDocs.length > 0) {
+                    isHandlingRemoteUpdate = true;
+                    setTimeout(async () => {
+                        try {
+                            const shouldSaveAndReload = confirm(
+                                "🔄 Uma nova dispensa foi adicionada no sistema por outro usuário!\n\nDeseja salvar o seu progresso atual e reiniciar a página para carregar as modificações?"
+                            );
+                            if (shouldSaveAndReload) {
+                                if (typeof window.saveDataSilently === 'function') {
+                                    isSavingSilently = true;
+                                    try {
+                                        await window.saveDataSilently();
+                                    } catch (err) {
+                                        console.error(err);
+                                    } finally {
+                                        isSavingSilently = false;
+                                    }
+                                }
+                                window.location.reload();
+                            }
+                        } finally {
+                            isHandlingRemoteUpdate = false;
+                        }
+                    }, 50);
+                }
+            }, (error) => {
+                console.error("Erro ao sincronizar com o banco:", error);
+                if (error && error.code === 'permission-denied') {
+                    setBadge('error', '⛔ Sem permissão');
+                    alert('⛔ Seu usuário não tem permissão para acessar as dispensas.\n\nPeça ao administrador para incluir o seu e-mail nas regras do Firestore.');
+                } else {
+                    setBadge('error', '⚠️ Erro no Banco');
+                }
+            });
+        }
+
+        function stopSync() {
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
             }
-        }, (error) => {
-            console.error("Erro ao sincronizar com o banco:", error);
-            const badge = document.getElementById('cloud-status-badge');
-            if (badge) {
-                badge.className = 'cloud-status error';
-                badge.textContent = '⚠️ Erro no Banco';
+            window.cloudHistory = [];
+            hasAlertedClosingToday = false;
+            if (typeof window.renderHistory === 'function') window.renderHistory();
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            window.currentUserEmail = user ? (user.email || '') : '';
+            const overlay = document.getElementById('auth-overlay');
+            const checking = document.getElementById('auth-checking');
+            const form = document.getElementById('auth-form');
+            const userArea = document.getElementById('user-area');
+            if (checking) checking.style.display = 'none';
+
+            if (user) {
+                overlay.classList.add('hidden');
+                if (form) form.style.display = 'none';
+                userArea.style.display = 'flex';
+                document.getElementById('user-email').textContent = user.email || '';
+                startSync();
+            } else {
+                overlay.classList.remove('hidden');
+                if (form) form.style.display = 'block';
+                userArea.style.display = 'none';
+                stopSync();
+                setTimeout(() => document.getElementById('login-email')?.focus(), 50);
             }
         });
+
+        function authErrorMessage(err) {
+            const code = err && err.code ? err.code : '';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found' || code === 'auth/invalid-email') return 'E-mail ou senha incorretos.';
+            if (code === 'auth/too-many-requests') return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
+            if (code === 'auth/network-request-failed') return 'Sem conexão com a internet.';
+            if (code === 'auth/user-disabled') return 'Este usuário foi desativado pelo administrador.';
+            if (code === 'auth/operation-not-allowed') return 'Login por e-mail/senha não está ativado no Firebase (veja as instruções de configuração).';
+            return 'Não foi possível entrar: ' + (err && err.message ? err.message : 'erro desconhecido');
+        }
+
+        window.doLogin = async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const senha = document.getElementById('login-senha').value;
+            const erroEl = document.getElementById('login-erro');
+            const btn = document.getElementById('btn-login');
+            erroEl.textContent = '';
+            btn.disabled = true;
+            btn.textContent = 'Entrando...';
+            try {
+                await signInWithEmailAndPassword(auth, email, senha);
+                document.getElementById('login-senha').value = '';
+            } catch (err) {
+                erroEl.textContent = authErrorMessage(err);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Entrar';
+            }
+        };
+
+        window.doResetPassword = async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const erroEl = document.getElementById('login-erro');
+            if (!email) {
+                erroEl.textContent = 'Digite seu e-mail acima e clique novamente em "Esqueci minha senha".';
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                erroEl.style.color = '#047857';
+                erroEl.textContent = 'Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.';
+                setTimeout(() => { erroEl.style.color = ''; }, 8000);
+            } catch (err) {
+                erroEl.textContent = authErrorMessage(err);
+            }
+        };
+
+        window.logout = async () => {
+            if (typeof window.isFormDirty === 'function' && window.isFormDirty()) {
+                if (!confirm('Há alterações não salvas. Deseja sair mesmo assim?')) return;
+            }
+            await signOut(auth);
+        };
 
         window.cloudSaveRecord = async (record) => {
             isSavingSilently = true;
             try {
-                await setDoc(doc(db, "dispensas_checklist", record.id), record);
+                await setDoc(doc(db, COLLECTION_NAME, record.id), record);
             } finally {
                 setTimeout(() => { isSavingSilently = false; }, 300);
             }
@@ -823,7 +1041,7 @@
         window.cloudUpdateStatus = async (id, newStatus) => {
             isSavingSilently = true;
             try {
-                await updateDoc(doc(db, "dispensas_checklist", id), { status: newStatus });
+                await updateDoc(doc(db, COLLECTION_NAME, id), { status: newStatus });
             } finally {
                 setTimeout(() => { isSavingSilently = false; }, 300);
             }
@@ -832,7 +1050,7 @@
         window.cloudUpdatePublication = async (id, publicacao) => {
             isSavingSilently = true;
             try {
-                await updateDoc(doc(db, "dispensas_checklist", id), { publicacao });
+                await updateDoc(doc(db, COLLECTION_NAME, id), { publicacao });
             } finally {
                 setTimeout(() => { isSavingSilently = false; }, 300);
             }
@@ -841,7 +1059,7 @@
         window.cloudDeleteRecord = async (id) => {
             isSavingSilently = true;
             try {
-                await deleteDoc(doc(db, "dispensas_checklist", id));
+                await deleteDoc(doc(db, COLLECTION_NAME, id));
             } finally {
                 setTimeout(() => { isSavingSilently = false; }, 300);
             }
@@ -933,6 +1151,35 @@
         let currentProposals = [];
         let editingProposalId = null;
         let proposalRankingMode = 'global';
+
+        // ==========================================
+        // CONFIGURAÇÕES LEGAIS — REVISE NO INÍCIO DE CADA ANO
+        // ==========================================
+        // Limites do art. 75, I e II, da Lei 14.133/2021, atualizados todo ano por decreto federal (art. 182).
+        // Quando sair o decreto do ano seguinte (normalmente no fim de dezembro), acrescente uma linha aqui.
+        const LIMITES_DISPENSA = {
+            2025: { I: 125451.15, II: 62725.59, fonte: 'Decreto nº 12.343/2024' },
+            2026: { I: 130984.20, II: 65492.11, fonte: 'Decreto nº 12.807/2025' }
+        };
+        // Feriados municipais no formato 'MM-DD', usados na contagem de dias úteis.
+        // CONFIRME com o calendário oficial da Prefeitura e ajuste se necessário.
+        const FERIADOS_MUNICIPAIS = ['12-10']; // 10/12 — aniversário de Rondonópolis (confirmar)
+        // Carnaval e Corpus Christi (pontos facultativos) contados como dias SEM expediente. Use false se houver expediente.
+        const CONSIDERAR_PONTOS_FACULTATIVOS = true;
+        const PRAZO_MIN_AVISO_DIAS_UTEIS = 3;      // art. 75, §3º
+        const MIN_PRECOS_POR_ITEM = 3;             // alerta quando o item tiver menos preços que isso
+        const LIMIAR_PRECO_DISCREPANTE = 0.30;     // destaca preços 30% acima/abaixo da mediana do item
+        const QUOTE_METHOD_LABELS = { media: 'Média', mediana: 'Mediana', menor: 'Menor preço' };
+        const INCISO_LABELS = { I: 'Art. 75, I', II: 'Art. 75, II' };
+
+        let currentQuoteMethod = 'media';
+        let editingQuoteId = null;
+        let quoteModalReturnTo = null;
+        let loadedUpdatedAt = null;
+        let currentRecordCreatedAt = null;
+        let formDirty = false;
+        let remoteConflictPrompting = false;
+        let pendingDeleteId = null;
 
         // ==========================================
         // HELPERS MATEMÁTICOS E MONETÁRIOS
@@ -1116,17 +1363,65 @@
             return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0, 0);
         }
 
+        // ---------- Dias úteis (fins de semana + feriados nacionais/municipais) ----------
+        const holidayCache = {};
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function mmdd(d) { return `${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+        function toISODate(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+
+        function easterSunday(year) {
+            const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+            const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const month = Math.floor((h + l - 7 * m + 114) / 31);
+            const day = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(year, month - 1, day, 12, 0, 0, 0);
+        }
+
+        function getHolidaySet(year) {
+            if (holidayCache[year]) return holidayCache[year];
+            const set = new Set(['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25', ...FERIADOS_MUNICIPAIS]);
+            const easter = easterSunday(year);
+            const addOffset = (off) => set.add(mmdd(new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + off, 12)));
+            addOffset(-2); // Sexta-feira Santa
+            if (CONSIDERAR_PONTOS_FACULTATIVOS) {
+                addOffset(-48); // Segunda de Carnaval
+                addOffset(-47); // Terça de Carnaval
+                addOffset(60);  // Corpus Christi
+            }
+            holidayCache[year] = set;
+            return set;
+        }
+
+        function isBusinessDay(date) {
+            const wd = date.getDay();
+            if (wd === 0 || wd === 6) return false;
+            return !getHolidaySet(date.getFullYear()).has(mmdd(date));
+        }
+
+        // Conta dias úteis APÓS a data inicial até a data final (inclusive) — art. 183 da Lei 14.133.
         function countBusinessDays(startDate, endDate) {
             if (endDate.getTime() < startDate.getTime()) return -1;
             let count = 0;
             const cur = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + 1, 12, 0, 0, 0);
             const target = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate(), 12, 0, 0, 0);
             while (cur.getTime() <= target.getTime()) {
-                const day = cur.getDay();
-                if (day !== 0 && day !== 6) count++;
+                if (isBusinessDay(cur)) count++;
                 cur.setDate(cur.getDate() + 1);
             }
             return count;
+        }
+
+        function addBusinessDays(startDate, n) {
+            const cur = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), 12, 0, 0, 0);
+            let added = 0;
+            while (added < n) {
+                cur.setDate(cur.getDate() + 1);
+                if (isBusinessDay(cur)) added++;
+            }
+            return cur;
         }
 
         function evaluatePeriodStatus(startStr, endStr) {
@@ -1179,9 +1474,14 @@
 
         function evaluateQuoteStatus(quote) {
             if (!quote.startDate || !quote.endDate) {
-                return { status: 'valid', label: 'Sem data definida', detail: 'Validade não informada na cotação', businessDaysLeft: 99, calendarDaysLeft: 99 };
+                return { status: 'nodate', label: 'Sem validade informada', detail: 'Informe a data inicial e a validade (botão Editar)', businessDaysLeft: 0, calendarDaysLeft: 0 };
             }
             const res = evaluatePeriodStatus(quote.startDate, quote.endDate);
+            if (res.status === 'invalid') {
+                res.status = 'nodate';
+                res.label = 'Data inválida';
+                return res;
+            }
             if (res.status === 'expired') res.label = 'Vencida';
             if (res.status === 'valid') res.label = 'Válida';
             return res;
@@ -1212,8 +1512,11 @@
             const desired = date.getTime() < today.getTime() ? 'Vencido' : 'Tem';
             const radio = document.querySelector(`input[name="${inputId}"][value="${desired}"]`);
             if (radio) {
+                // Zera o estado das outras opções para que um novo clique nelas funcione normalmente
+                document.querySelectorAll(`input[name="${inputId}"]`).forEach(r => { r.dataset.wasChecked = "false"; });
                 radio.checked = true;
                 radio.dataset.wasChecked = "true";
+                markDirty();
             }
         }
 
@@ -1237,10 +1540,12 @@
                 currentDotacoes = Array.isArray(savedRecord.dotacoes) ? JSON.parse(JSON.stringify(savedRecord.dotacoes)) : [];
                 currentProposalItems = Array.isArray(savedRecord.proposalItems) ? JSON.parse(JSON.stringify(savedRecord.proposalItems)) : [];
                 currentProposals = Array.isArray(savedRecord.proposals) ? JSON.parse(JSON.stringify(savedRecord.proposals)) : [];
+                currentQuoteMethod = QUOTE_METHOD_LABELS[savedRecord.quoteMethod] ? savedRecord.quoteMethod : 'media';
             }
 
             document.getElementById('doc-protocolo').value = formData['protocolo_numero'] || '';
             document.getElementById('doc-secretaria').value = formData['secretaria'] || '';
+            document.getElementById('doc-inciso').value = formData['inciso'] || '';
             const protoObs = formData['protocolo_obs'] || '';
             document.getElementById('doc-protocolo-obs').value = protoObs;
 
@@ -1319,6 +1624,7 @@
             addHabBtn.onclick = () => {
                 addHabilitacaoBloco(habContainer, null, savedRecord);
                 reindexHabilitacaoBlocos();
+                markDirty();
             };
             container.appendChild(addHabBtn);
 
@@ -1344,6 +1650,8 @@
             finalBlock.items.forEach((item, itemIndex) => {
                 renderItemRow(container, item, `sFinal_i${itemIndex}`, true, 'status', formData);
             });
+
+            renderValuePanel();
         }
 
         function setHabilitacaoCollapsed(blocoDiv, collapsed) {
@@ -1396,6 +1704,9 @@
             const blocoDiv = document.createElement('div');
             blocoDiv.className = 'habilitacao-bloco';
             blocoDiv.dataset.blocoIndex = blocoIndex;
+            // Identificador FIXO do bloco: os campos usam este número no nome (hab_<uid>_i..),
+            // por isso ele nunca muda, mesmo que outros blocos sejam removidos.
+            blocoDiv.dataset.uid = blocoIndex;
 
             const headerDiv = document.createElement('div');
             headerDiv.className = 'habilitacao-header';
@@ -1436,8 +1747,11 @@
             removeBtn.className = 'btn-remove-bloco';
             removeBtn.textContent = '✕ Remover';
             removeBtn.onclick = () => {
+                const nome = (blocoDiv.querySelector('.hab-empresa-nome')?.value || '').trim();
+                if (!confirm(`Remover o bloco da empresa ${nome ? '"' + nome + '"' : 'sem nome'} e todos os documentos marcados nele?`)) return;
                 blocoDiv.remove();
                 reindexHabilitacaoBlocos();
+                markDirty();
             };
             controlsDiv.appendChild(removeBtn);
 
@@ -1490,6 +1804,7 @@
             }
             setHabilitacaoCollapsed(blocoDiv, false);
             updateHabilitacaoSummary(blocoDiv);
+            markDirty();
         }
 
         function pullCompanyFromProposals(blocoDiv) {
@@ -1524,7 +1839,7 @@
                     ? `${rankInfo.pos}º Global • ${formatBRL(rankInfo.totalGlobal)}`
                     : 'Proposta lançada';
                 return `
-                    <button type="button" class="pick-company-item" onclick="selectPickedProposalCompany('${p.id}')">
+                    <button type="button" class="pick-company-item" onclick="selectPickedProposalCompany(${jsArg(p.id)})">
                         <div>
                             <div class="pick-company-name">${escapeHTML(p.empresaNome)}</div>
                             <div class="pick-company-meta">CNPJ: ${escapeHTML(p.empresaCnpj || 'Não informado')}</div>
@@ -1609,7 +1924,7 @@
                     addQuoteBtn.type = 'button';
                     addQuoteBtn.className = 'btn-add-quote';
                     addQuoteBtn.innerHTML = '➕ Adicionar cotações';
-                    addQuoteBtn.onclick = openAddQuoteModal;
+                    addQuoteBtn.onclick = () => openAddQuoteModal();
                     optionsGroup.appendChild(addQuoteBtn);
                 }
 
@@ -1730,6 +2045,7 @@
 
         function closeDotacaoModal() {
             document.getElementById('dotacao-modal').classList.remove('show');
+            renderValuePanel();
         }
 
         function addDotacao() {
@@ -1760,13 +2076,17 @@
             numInput.value = '';
             valInput.value = '';
             numInput.focus();
+            markDirty();
 
             updateDotacaoCountBadge();
             renderDotacoesList();
         }
 
         function removeDotacao(dotacaoId) {
-            currentDotacoes = currentDotacoes.filter(d => d.id !== dotacaoId);
+            const d = currentDotacoes.find(x => x.id === dotacaoId);
+            if (!confirm(`Excluir a dotação ${d ? d.numero : ''} (${d ? formatCurrencyBRL(d.valor) : ''})?`)) return;
+            currentDotacoes = currentDotacoes.filter(x => x.id !== dotacaoId);
+            markDirty();
             updateDotacaoCountBadge();
             renderDotacoesList();
         }
@@ -1779,6 +2099,18 @@
             const totalSum = roundMoney(currentDotacoes.reduce((acc, item) => acc + (Number(item.valor) || 0), 0));
             totalItensEl.textContent = `${currentDotacoes.length} ${currentDotacoes.length === 1 ? 'dotação' : 'dotações'}`;
             totalValorEl.textContent = formatCurrencyBRL(totalSum);
+
+            const cmp = document.getElementById('dotacao-compare');
+            if (cmp) {
+                const est = computeEstimatedTotal(currentProposalItems, currentQuotes, currentQuoteMethod);
+                if (est <= 0) {
+                    cmp.innerHTML = '<div class="panel-alert info">Preencha o Mapa de Cotações para comparar as dotações com o valor estimado.</div>';
+                } else if (totalSum >= est) {
+                    cmp.innerHTML = `<div class="panel-alert ok">✅ As dotações cobrem o valor estimado do processo (${formatBRL(est)}).</div>`;
+                } else {
+                    cmp.innerHTML = `<div class="panel-alert warn">⚠️ Faltam ${formatBRL(est - totalSum)} para cobrir o valor estimado do processo (${formatBRL(est)}).</div>`;
+                }
+            }
 
             if (!currentDotacoes.length) {
                 container.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:0.85rem;border:1px dashed var(--border);border-radius:10px;">
@@ -1794,7 +2126,7 @@
                         <span>—</span>
                         <span class="dotacao-val-text">${formatCurrencyBRL(d.valor)}</span>
                     </div>
-                    <button type="button" class="history-btn btn-delete" onclick="removeDotacao('${d.id}')">Excluir</button>
+                    <button type="button" class="history-btn btn-delete" onclick="removeDotacao(${jsArg(d.id)})">Excluir</button>
                 </div>
             `).join('');
         }
@@ -1803,18 +2135,25 @@
         // UTILITÁRIOS NUMÉRICOS E EXTRATOR PDF
         // ==========================================
 
+        // Converte números no padrão brasileiro. O ponto é tratado como separador de MILHAR:
+        // "1.500" → 1500 | "1.500,75" → 1500.75 | "12,5" → 12.5 | "12.5" → 12.5 (decimal digitado com ponto)
         function parseBRNumber(str) {
             if (typeof str === 'number') return isFinite(str) ? str : 0;
             if (!str) return 0;
             let s = String(str).replace(/R\$/gi, '').replace(/\s+/g, '').trim();
             if (!s) return 0;
-            if (s.includes(',') && s.includes('.')) {
+            if (s.includes(',')) {
                 s = s.replace(/\./g, '').replace(',', '.');
-            } else if (s.includes(',')) {
-                s = s.replace(',', '.');
+            } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+                s = s.replace(/\./g, '');
             }
             const n = parseFloat(s);
             return isNaN(n) || !isFinite(n) ? 0 : n;
+        }
+
+        // Gera um argumento JS seguro para usar dentro de atributos onclick/oninput montados em HTML
+        function jsArg(value) {
+            return escapeHTML(JSON.stringify(String(value ?? '')));
         }
 
         function formatBRL(num) {
@@ -1846,6 +2185,40 @@
                     if (!validSet.has(k)) delete p.precos[k];
                 });
             });
+        }
+
+        // Ao reimportar a lista, transfere os preços já digitados para os itens equivalentes
+        // (mesmo Código Ágilli; se não houver código, mesma sequência).
+        function remapPricesToNewItems(oldItems, newItems) {
+            const byCode = new Map();
+            const bySeq = new Map();
+            oldItems.forEach(it => {
+                const c = (it.codigo || '').trim();
+                const sq = String(it.seq || '').trim();
+                if (c && !byCode.has(c)) byCode.set(c, it);
+                if (sq && !bySeq.has(sq)) bySeq.set(sq, it);
+            });
+            const idMap = {};
+            const used = new Set();
+            newItems.forEach(n => {
+                const c = (n.codigo || '').trim();
+                let old = c ? byCode.get(c) : null;
+                if (!old) {
+                    const cand = bySeq.get(String(n.seq || '').trim());
+                    if (cand && (!c || !(cand.codigo || '').trim())) old = cand;
+                }
+                if (old && !used.has(old.id)) {
+                    used.add(old.id);
+                    idMap[old.id] = n.id;
+                }
+            });
+            [...currentQuotes, ...currentProposals].forEach(src => {
+                if (!src.precos) return;
+                const np = {};
+                Object.entries(src.precos).forEach(([k, v]) => { if (idMap[k]) np[idMap[k]] = v; });
+                src.precos = np;
+            });
+            return Object.keys(idMap).length;
         }
 
         async function handleListaComprasPDF(event, origin = 'proposals') {
@@ -1884,14 +2257,25 @@
                     return;
                 }
 
+                const hasExisting = currentProposalItems.some(it => (it.descricao || '').trim() || (it.codigo || '').trim());
+                let remapped = 0;
+                if (hasExisting) {
+                    const ok = confirm(`Já existe uma lista com ${currentProposalItems.length} item(ns) neste processo.\n\nDeseja SUBSTITUÍ-LA pelos ${extractedItems.length} item(ns) do PDF?\n\nOs preços já digitados (cotações e propostas) serão mantidos nos itens com o mesmo Código Ágilli (ou mesma sequência, quando não houver código).`);
+                    if (!ok) return;
+                    remapped = remapPricesToNewItems(currentProposalItems, extractedItems);
+                }
+
                 currentProposalItems = extractedItems;
+                purgeRemovedItemPrices(currentProposalItems.map(i => i.id));
+                markDirty();
                 if (origin === 'quotes') {
                     ensureDefaultQuoteColumns();
                     renderQuotesMatrix();
                 } else {
                     renderBaseItemsTable();
                 }
-                alert(`✅ ${extractedItems.length} item(ns) importado(s) com sucesso (Item, Cód. Ágilli, Cód. TCE, Descrição, Und. Medida e Quantidade).`);
+                const comPreco = extractedItems.filter(i => i.precoEstimado > 0).length;
+                alert(`✅ ${extractedItems.length} item(ns) importado(s).\n\n• Valor unitário estimado identificado em ${comPreco} item(ns)${comPreco < extractedItems.length ? ' — complete os demais manualmente' : ''}.${hasExisting ? `\n• Preços preservados em ${remapped} item(ns) da lista anterior.` : ''}\n\nConfira quantidades e valores com o PDF original antes de salvar.`);
             } catch (err) {
                 console.error(err);
                 alert('Erro ao ler o arquivo PDF: ' + err.message);
@@ -2026,7 +2410,19 @@
                     const unidade = sortReadingOrder(unidTokens).map(t => t.str).join(' ').trim() || 'Unidade';
                     const qtdRaw = sortReadingOrder(qtdTokens).map(t => t.str).join('');
 
+                    const unitTokens = rowTokens.filter(t => t.x > colBounds.qtdMax && t.x <= colBounds.unitMax);
+                    const totTokens = rowTokens.filter(t => t.x > colBounds.unitMax);
+                    const cleanNum = (arr) => sortReadingOrder(arr).map(t => t.str).join('').replace(/[^\d.,-]/g, '');
+
                     const parsedQtd = qtdRaw.trim() !== '' ? parseBRNumber(qtdRaw) : 1;
+                    const quantidade = isNaN(parsedQtd) || parsedQtd <= 0 ? 1 : parsedQtd;
+
+                    // Valor unitário estimado: coluna "Preço estimado"; se vier vazio, calcula pelo valor total / quantidade
+                    let precoEstimado = parseBRNumber(cleanNum(unitTokens));
+                    const totalLinha = parseBRNumber(cleanNum(totTokens));
+                    if (!(precoEstimado > 0) && totalLinha > 0 && quantidade > 0) {
+                        precoEstimado = roundTo(totalLinha / quantidade, 4);
+                    }
 
                     items.push({
                         id: 'item_' + Date.now().toString(36) + '_' + items.length + '_' + Math.random().toString(36).slice(2, 5),
@@ -2035,8 +2431,8 @@
                         codigoTce,
                         descricao,
                         unidade,
-                        quantidade: isNaN(parsedQtd) ? 1 : parsedQtd,
-                        precoEstimado: 0
+                        quantidade,
+                        precoEstimado: precoEstimado > 0 ? precoEstimado : 0
                     });
                 }
             }
@@ -2072,21 +2468,38 @@
             }
         }
 
-        function openAddQuoteModal() {
-            document.getElementById('quote-supplier').value = '';
-            document.getElementById('quote-cnpj').value = '';
-            document.getElementById('quote-start-date').value = '';
-            document.getElementById('quote-days').value = '';
-            document.getElementById('quote-end-date').value = '';
-            const defaultChip = document.querySelector('#quote-source-type-chips .source-chip[data-type="Banco de Preços"]');
-            selectQuoteSourceType('Banco de Preços', defaultChip);
-            setQuoteMode('days');
+        function openAddQuoteModal(quoteId = null, returnTo = null) {
+            const existing = quoteId ? currentQuotes.find(q => q.id === quoteId) : null;
+            editingQuoteId = existing ? existing.id : null;
+            quoteModalReturnTo = returnTo;
+
+            const srcType = existing && existing.sourceType ? existing.sourceType : 'Banco de Preços';
+            const chips = Array.from(document.querySelectorAll('#quote-source-type-chips .source-chip'));
+            const chip = chips.find(c => c.dataset.type === srcType) || chips.find(c => c.dataset.type === 'Banco de Preços');
+            selectQuoteSourceType(chip ? chip.dataset.type : 'Banco de Preços', chip);
+
+            document.getElementById('quote-supplier').value = existing ? (existing.supplier || '') : '';
+            document.getElementById('quote-cnpj').value = existing ? (existing.cnpj || '') : '';
+            document.getElementById('quote-start-date').value = existing ? (existing.startDate || '') : '';
+            document.getElementById('quote-days').value = existing && existing.validityDays ? existing.validityDays : '';
+            document.getElementById('quote-end-date').value = existing ? (existing.endDate || '') : '';
+            setQuoteMode(existing && existing.endDate ? 'date' : 'days');
+
+            document.getElementById('add-quote-modal-title').textContent = existing
+                ? `✏️ Editar Cotação — ${existing.supplier}`
+                : '➕ Adicionar Cotação (Pública ou Privada)';
+            document.getElementById('btn-quote-save-another').style.display = existing ? 'none' : '';
             document.getElementById('add-quote-modal').classList.add('show');
             document.getElementById('quote-supplier').focus();
         }
 
         function closeAddQuoteModal() {
             document.getElementById('add-quote-modal').classList.remove('show');
+            const returnTo = quoteModalReturnTo;
+            editingQuoteId = null;
+            quoteModalReturnTo = null;
+            if (returnTo === 'matrix') openQuotesMatrixModal();
+            renderValuePanel();
         }
 
         function setQuoteMode(mode) {
@@ -2100,6 +2513,7 @@
         function addQuote(keepOpen) {
             const rawSupplier = document.getElementById('quote-supplier').value.trim();
             const cnpj = document.getElementById('quote-cnpj').value.trim();
+            const existing = editingQuoteId ? currentQuotes.find(q => q.id === editingQuoteId) : null;
 
             if (selectedQuoteSourceType === 'Empresa Privada' && !rawSupplier) {
                 alert('Informe o nome da empresa privada.');
@@ -2107,7 +2521,7 @@
                 return;
             }
 
-            const supplier = rawSupplier || `${selectedQuoteSourceType} (Cotação #${currentQuotes.length + 1})`;
+            const supplier = rawSupplier || (existing ? existing.supplier : `${selectedQuoteSourceType} (Cotação #${currentQuotes.length + 1})`);
             const startInput = document.getElementById('quote-start-date');
             completeDateYear(startInput);
             const startDateObj = parseDateBR(startInput.value);
@@ -2147,20 +2561,29 @@
                 validityDays = Math.round((endDateObj.getTime() - startDateObj.getTime()) / (1000 * 60 * 60 * 24));
             }
 
-            currentQuotes.push({
-                id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+            const payload = {
                 sourceType: selectedQuoteSourceType,
                 supplier,
                 cnpj: selectedQuoteSourceType === 'Empresa Privada' ? cnpj : '',
                 startDate: formatDateBR(startDateObj),
                 endDate: formatDateBR(endDateObj),
-                validityDays,
-                precos: {}
-            });
+                validityDays
+            };
 
+            if (existing) {
+                Object.assign(existing, payload);
+            } else {
+                currentQuotes.push({
+                    id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+                    ...payload,
+                    precos: {}
+                });
+            }
+
+            markDirty();
             updateQuoteCountBadge();
 
-            if (keepOpen) {
+            if (keepOpen && !existing) {
                 document.getElementById('quote-supplier').value = '';
                 document.getElementById('quote-cnpj').value = '';
                 document.getElementById('quote-start-date').value = '';
@@ -2169,13 +2592,17 @@
                 document.getElementById('quote-supplier').focus();
                 alert(`Cotação adicionada! Total atual: ${currentQuotes.length} cotação(ões).`);
             } else {
+                const returnTo = quoteModalReturnTo;
                 closeAddQuoteModal();
-                openQuotesReportModal();
+                if (returnTo !== 'matrix') openQuotesReportModal();
             }
         }
 
         function removeQuote(quoteId) {
-            currentQuotes = currentQuotes.filter(q => q.id !== quoteId);
+            const q = currentQuotes.find(x => x.id === quoteId);
+            if (!confirm(`Excluir a cotação "${q ? q.supplier : ''}"?\n\nOs preços dela no Mapa de Cotações também serão removidos.`)) return;
+            currentQuotes = currentQuotes.filter(x => x.id !== quoteId);
+            markDirty();
             updateQuoteCountBadge();
             renderQuotesReport();
         }
@@ -2187,6 +2614,7 @@
 
         function closeQuotesReportModal() {
             document.getElementById('report-quotes-modal').classList.remove('show');
+            renderValuePanel();
         }
 
         function renderQuotesReport() {
@@ -2198,15 +2626,17 @@
                 return;
             }
 
-            let validCount = 0, warnCount = 0, expiredCount = 0;
+            let validCount = 0, warnCount = 0, expiredCount = 0, nodateCount = 0;
+            const badgeByStatus = { valid: 'qbadge-valid', warning: 'qbadge-warn', expired: 'qbadge-expired', nodate: 'qbadge-nodate' };
 
             const cardsHTML = currentQuotes.map((q, idx) => {
                 const evalRes = evaluateQuoteStatus(q);
                 if (evalRes.status === 'valid') validCount++;
                 else if (evalRes.status === 'warning') warnCount++;
-                else expiredCount++;
+                else if (evalRes.status === 'expired') expiredCount++;
+                else nodateCount++;
 
-                const badgeClass = evalRes.status === 'valid' ? 'qbadge-valid' : (evalRes.status === 'warning' ? 'qbadge-warn' : 'qbadge-expired');
+                const badgeClass = badgeByStatus[evalRes.status] || 'qbadge-nodate';
                 const srcType = q.sourceType || 'Cotação';
                 const isPrivate = srcType === 'Empresa Privada';
                 const srcTagClass = isPrivate ? 'stag-private' : 'stag-public';
@@ -2215,7 +2645,7 @@
                 return `
                     <div class="quote-card ${evalRes.status}">
                         <div>
-                            <span class="quote-badge ${badgeClass}">${evalRes.label}</span>
+                            <span class="quote-badge ${badgeClass}">${escapeHTML(evalRes.label)}</span>
                             <span class="source-type-tag ${srcTagClass}">${escapeHTML(srcType)}</span>
                             <div style="font-weight:800;font-size:0.9rem;color:#19324a;margin-bottom:3px;">${idx + 1}. ${escapeHTML(q.supplier)}${cnpjInfo}</div>
                             <div class="quote-meta">
@@ -2225,7 +2655,10 @@
                             </div>
                             ${evalRes.warningNote ? `<div class="quote-warning-msg">${evalRes.warningNote}</div>` : ''}
                         </div>
-                        <button type="button" class="history-btn btn-delete" onclick="removeQuote('${q.id}')">Excluir</button>
+                        <div style="display:flex;gap:6px;flex-shrink:0;">
+                            <button type="button" class="history-btn btn-open" onclick="closeQuotesReportModal(); openAddQuoteModal(${jsArg(q.id)}, 'report')">Editar</button>
+                            <button type="button" class="history-btn btn-delete" onclick="removeQuote(${jsArg(q.id)})">Excluir</button>
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -2235,6 +2668,7 @@
                     <div class="quote-stat-box stat-valid"><strong>${validCount}</strong><span>Válidas (> 3 dias úteis)</span></div>
                     <div class="quote-stat-box stat-warn"><strong>${warnCount}</strong><span>Atenção (≤ 3 dias úteis)</span></div>
                     <div class="quote-stat-box stat-expired"><strong>${expiredCount}</strong><span>Vencidas</span></div>
+                    <div class="quote-stat-box stat-nodate"><strong>${nodateCount}</strong><span>Sem validade informada</span></div>
                 </div>
                 <div class="quote-list">${cardsHTML}</div>
             `;
@@ -2264,12 +2698,21 @@
                 addBaseItemRow(false);
             }
             ensureDefaultQuoteColumns();
+            const sel = document.getElementById('quote-method-select');
+            if (sel) sel.value = currentQuoteMethod;
             renderQuotesMatrix();
             document.getElementById('quotes-matrix-modal').classList.add('show');
         }
 
         function closeQuotesMatrixModal() {
             document.getElementById('quotes-matrix-modal').classList.remove('show');
+            renderValuePanel();
+        }
+
+        function setQuoteMethod(method) {
+            currentQuoteMethod = QUOTE_METHOD_LABELS[method] ? method : 'media';
+            markDirty();
+            renderQuotesMatrix();
         }
 
         function addQuoteColumnFromMatrix() {
@@ -2284,6 +2727,7 @@
                 validityDays: 0,
                 precos: {}
             });
+            markDirty();
             updateQuoteCountBadge();
             renderQuotesMatrix();
         }
@@ -2295,6 +2739,7 @@
             }
             if (!confirm(`Remover a coluna "${currentQuotes[qIdx].supplier}"?`)) return;
             currentQuotes.splice(qIdx, 1);
+            markDirty();
             updateQuoteCountBadge();
             renderQuotesMatrix();
         }
@@ -2307,6 +2752,7 @@
 
         function addItemRowFromQuotesMatrix() {
             addBaseItemRow(false);
+            markDirty();
             renderQuotesMatrix();
         }
 
@@ -2316,39 +2762,87 @@
             if (removed) {
                 purgeRemovedItemPrices(currentProposalItems.map(i => i.id));
             }
+            markDirty();
             renderQuotesMatrix();
         }
 
-        function calcQuoteItemStats(item) {
+        function medianOf(values) {
+            if (!values.length) return 0;
+            const sorted = [...values].sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+            return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        }
+
+        // Preço de referência do item conforme a metodologia escolhida (média, mediana ou menor preço)
+        function calcQuoteItemStats(item, quotes = currentQuotes, method = currentQuoteMethod) {
             const qty = Number(item.quantidade) || 0;
-            let sum = 0;
-            let count = 0;
-            currentQuotes.forEach(q => {
+            const vals = [];
+            (quotes || []).forEach(q => {
                 const val = Number(q.precos && q.precos[item.id]) || 0;
-                if (val > 0) {
-                    sum += val;
-                    count++;
-                }
+                if (val > 0) vals.push(val);
             });
-            const avg = count > 0 ? roundMoney(sum / count) : 0;
-            const total = calcLineTotal(qty, avg);
-            return { avg, total, count };
+            const median = medianOf(vals);
+            let ref = 0;
+            if (vals.length) {
+                if (method === 'mediana') ref = median;
+                else if (method === 'menor') ref = Math.min(...vals);
+                else ref = vals.reduce((a, b) => a + b, 0) / vals.length;
+            }
+            const avg = roundMoney(ref);
+            const stats = { avg, total: calcLineTotal(qty, avg), count: vals.length, median, outliers: 0 };
+            stats.outliers = vals.filter(v => isPriceOutlier(v, stats)).length;
+            return stats;
+        }
+
+        function isPriceOutlier(val, stats) {
+            return stats.count >= MIN_PRECOS_POR_ITEM && val > 0 && stats.median > 0 &&
+                Math.abs(val - stats.median) / stats.median > LIMIAR_PRECO_DISCREPANTE;
+        }
+
+        // Preço unitário estimado do item: pesquisa de preços (se houver) ou valor estimado da lista de compras
+        function estUnitForItem(item, quotes = currentQuotes, method = currentQuoteMethod) {
+            const st = calcQuoteItemStats(item, quotes, method);
+            return st.count > 0 ? st.avg : (Number(item.precoEstimado) || 0);
+        }
+
+        function computeEstimatedTotal(items, quotes, method) {
+            return roundMoney((items || []).reduce((acc, it) =>
+                acc + calcLineTotal(it.quantidade, estUnitForItem(it, quotes || [], method || 'media')), 0));
+        }
+
+        function avgCellHTML(stats) {
+            let h = formatBRL(stats.avg);
+            if (stats.count === 0) h += '<span class="avg-warn">Sem preços</span>';
+            else if (stats.count < MIN_PRECOS_POR_ITEM) h += `<span class="avg-warn">⚠️ Só ${stats.count} preço(s)</span>`;
+            if (stats.outliers) h += `<span class="avg-warn">⚠️ ${stats.outliers} preço(s) discrepante(s)</span>`;
+            return h;
+        }
+
+        function outlierTitle(val, stats) {
+            return `Preço ${val > stats.median ? 'acima' : 'abaixo'} da mediana (${formatBRL(stats.median)}) em mais de ${Math.round(LIMIAR_PRECO_DISCREPANTE * 100)}% — faça a análise crítica deste valor`;
         }
 
         function renderQuotesMatrix() {
             const thead = document.getElementById('quotes-matrix-thead');
             const tbody = document.getElementById('quotes-matrix-tbody');
+            const statusColors = { valid: '#15803d', warning: '#b45309', expired: '#b91c1c', nodate: '#64748b' };
 
             let quoteHeadersHTML = currentQuotes.map((q, qIdx) => {
                 const numLabel = `Cotação ${String(qIdx + 1).padStart(2, '0')}`;
-                const srcTag = q.sourceType ? `<div style="font-size:0.68rem;color:#0369a1;font-weight:700;margin-bottom:3px;">${escapeHTML(q.sourceType)}</div>` : '';
+                const ev = evaluateQuoteStatus(q);
+                const stText = ev.status === 'nodate' ? '⚪ Sem validade' : `${ev.label}${q.endDate ? ' até ' + q.endDate : ''}`;
+                const srcTag = q.sourceType ? `<div style="font-size:0.68rem;color:#0369a1;font-weight:700;margin-bottom:2px;">${escapeHTML(q.sourceType)}</div>` : '';
                 return `
-                    <th style="min-width:135px;">
+                    <th style="min-width:140px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px;">
                             <span style="font-size:0.72rem;color:#0571ee;">${numLabel}</span>
-                            ${currentQuotes.length > 1 ? `<button type="button" style="background:#fee2e2;color:#b91c1c;padding:1px 5px;font-size:0.65rem;border-radius:4px;" onclick="removeQuoteColumnFromMatrix(${qIdx})" title="Remover coluna">✕</button>` : ''}
+                            <span style="display:flex;gap:3px;">
+                                <button type="button" class="q-edit-btn" onclick="closeQuotesMatrixModal(); openAddQuoteModal(${jsArg(q.id)}, 'matrix')" title="Editar fonte e validade">📅</button>
+                                ${currentQuotes.length > 1 ? `<button type="button" style="background:#fee2e2;color:#b91c1c;padding:1px 5px;font-size:0.65rem;border-radius:4px;" onclick="removeQuoteColumnFromMatrix(${qIdx})" title="Remover coluna">✕</button>` : ''}
+                            </span>
                         </div>
                         ${srcTag}
+                        <div class="q-status-mini" style="color:${statusColors[ev.status] || '#64748b'};">${escapeHTML(stText)}</div>
                         <input type="text" class="tbl-input" style="font-size:0.72rem;padding:4px 6px;" value="${escapeHTML(q.supplier)}" placeholder="Fonte / Empresa" oninput="updateQuoteColumnHeader(${qIdx}, this.value)">
                     </th>
                 `;
@@ -2363,7 +2857,7 @@
                     <th style="width:88px;">Und de Medida</th>
                     <th style="width:92px;">Quantidade</th>
                     ${quoteHeadersHTML}
-                    <th style="width:110px;background:#dcfce7;color:#14532d;">Média</th>
+                    <th style="width:120px;background:#dcfce7;color:#14532d;">${escapeHTML(QUOTE_METHOD_LABELS[currentQuoteMethod])}</th>
                     <th style="width:120px;background:#e0f2fe;color:#075da9;">Total</th>
                     <th style="width:42px;text-align:center;">Ação</th>
                 </tr>
@@ -2377,10 +2871,13 @@
 
                 const quoteCellsHTML = currentQuotes.map((q, qIdx) => {
                     const unitVal = Number(q.precos && q.precos[item.id]) || 0;
+                    const outlier = isPriceOutlier(unitVal, stats);
                     return `
                         <td>
-                            <input type="text" class="tbl-input" value="${escapeHTML(formatUnitInputBR(unitVal))}" placeholder="0,00"
-                                oninput="onMatrixQuotePriceChange(${qIdx}, '${item.id}', this.value, ${itemIdx})">
+                            <input type="text" class="tbl-input qprice-input${outlier ? ' price-outlier' : ''}" data-item-idx="${itemIdx}" data-qidx="${qIdx}"
+                                title="${outlier ? escapeHTML(outlierTitle(unitVal, stats)) : ''}"
+                                value="${escapeHTML(formatUnitInputBR(unitVal))}" placeholder="0,00"
+                                oninput="onMatrixQuotePriceChange(${qIdx}, ${jsArg(item.id)}, this.value, ${itemIdx})">
                         </td>
                     `;
                 }).join('');
@@ -2393,7 +2890,7 @@
                     <td><input type="text" class="tbl-input" value="${escapeHTML(item.unidade)}" placeholder="Unid." oninput="updateBaseItemField(${itemIdx}, 'unidade', this.value)"></td>
                     <td><input type="text" class="tbl-input" value="${escapeHTML(formatQtyBR(item.quantidade))}" oninput="onMatrixQtyChange(${itemIdx}, this.value)"></td>
                     ${quoteCellsHTML}
-                    <td class="tbl-avg-cell" id="qmatrix_avg_${itemIdx}">${formatBRL(stats.avg)}</td>
+                    <td class="tbl-avg-cell" id="qmatrix_avg_${itemIdx}">${avgCellHTML(stats)}</td>
                     <td class="tbl-total-cell" id="qmatrix_tot_${itemIdx}">${formatBRL(stats.total)}</td>
                     <td style="text-align:center;"><button type="button" class="history-btn btn-delete" style="padding:5px 8px;" onclick="removeItemRowFromQuotesMatrix(${itemIdx})" title="Remover item">✕</button></td>
                 `;
@@ -2403,39 +2900,63 @@
             recalcQuotesMatrixGrandTotal();
         }
 
+        function refreshMatrixRow(itemIdx) {
+            const item = currentProposalItems[itemIdx];
+            if (!item) return;
+            const stats = calcQuoteItemStats(item);
+            const avgEl = document.getElementById(`qmatrix_avg_${itemIdx}`);
+            const totEl = document.getElementById(`qmatrix_tot_${itemIdx}`);
+            if (avgEl) avgEl.innerHTML = avgCellHTML(stats);
+            if (totEl) totEl.textContent = formatBRL(stats.total);
+            document.querySelectorAll(`.qprice-input[data-item-idx="${itemIdx}"]`).forEach(inp => {
+                const q = currentQuotes[Number(inp.dataset.qidx)];
+                const v = q && q.precos ? (Number(q.precos[item.id]) || 0) : 0;
+                const out = isPriceOutlier(v, stats);
+                inp.classList.toggle('price-outlier', out);
+                inp.title = out ? outlierTitle(v, stats) : '';
+            });
+            recalcQuotesMatrixGrandTotal();
+        }
+
         function onMatrixQuotePriceChange(qIdx, itemId, rawVal, itemIdx) {
             if (!currentQuotes[qIdx]) return;
             if (!currentQuotes[qIdx].precos) currentQuotes[qIdx].precos = {};
             currentQuotes[qIdx].precos[itemId] = parseBRNumber(rawVal);
-
-            const item = currentProposalItems[itemIdx];
-            if (item) {
-                const stats = calcQuoteItemStats(item);
-                const avgEl = document.getElementById(`qmatrix_avg_${itemIdx}`);
-                const totEl = document.getElementById(`qmatrix_tot_${itemIdx}`);
-                if (avgEl) avgEl.textContent = formatBRL(stats.avg);
-                if (totEl) totEl.textContent = formatBRL(stats.total);
-            }
-            recalcQuotesMatrixGrandTotal();
+            refreshMatrixRow(itemIdx);
         }
 
         function onMatrixQtyChange(itemIdx, rawVal) {
             const item = currentProposalItems[itemIdx];
             if (!item) return;
             item.quantidade = parseBRNumber(rawVal);
+            refreshMatrixRow(itemIdx);
+        }
 
-            const stats = calcQuoteItemStats(item);
-            const avgEl = document.getElementById(`qmatrix_avg_${itemIdx}`);
-            const totEl = document.getElementById(`qmatrix_tot_${itemIdx}`);
-            if (avgEl) avgEl.textContent = formatBRL(stats.avg);
-            if (totEl) totEl.textContent = formatBRL(stats.total);
-            recalcQuotesMatrixGrandTotal();
+        function currentProcessYear() {
+            return currentRecordCreatedAt ? new Date(currentRecordCreatedAt).getFullYear() : new Date().getFullYear();
         }
 
         function recalcQuotesMatrixGrandTotal() {
             const grandTotal = roundMoney(currentProposalItems.reduce((acc, item) => acc + calcQuoteItemStats(item).total, 0));
             const el = document.getElementById('quotes-matrix-grand-total');
             if (el) el.textContent = formatBRL(grandTotal);
+
+            const alertEl = document.getElementById('quotes-matrix-limit-alert');
+            if (!alertEl) return;
+            const inciso = document.getElementById('doc-inciso')?.value || '';
+            if (!inciso) {
+                alertEl.innerHTML = '<span style="color:var(--muted);font-weight:600;">Selecione o Enquadramento (Art. 75, I ou II) no topo do formulário para comparar com o limite legal.</span>';
+                return;
+            }
+            const lim = getLimitesAno(currentProcessYear());
+            const limite = lim[inciso];
+            if (grandTotal > limite) {
+                alertEl.innerHTML = `<span style="color:#b91c1c;">⛔ Acima do limite do ${INCISO_LABELS[inciso]} (${formatBRL(limite)} — ${escapeHTML(lim.fonte)})</span>`;
+            } else if (grandTotal > limite * 0.9) {
+                alertEl.innerHTML = `<span style="color:#b45309;">⚠️ Acima de 90% do limite do ${INCISO_LABELS[inciso]} (${formatBRL(limite)})</span>`;
+            } else {
+                alertEl.innerHTML = `<span style="color:#15803d;">✅ Dentro do limite do ${INCISO_LABELS[inciso]} (${formatBRL(limite)})</span>`;
+            }
         }
 
         function saveQuotesMatrixAndClose() {
@@ -2523,13 +3044,14 @@
                                 <th style="width:7%;">Und. Medida</th>
                                 <th style="width:7%;">Quantidade</th>
                                 ${quoteColsHeader}
-                                <th style="width:9%;">Média</th>
+                                <th style="width:9%;">${escapeHTML(QUOTE_METHOD_LABELS[currentQuoteMethod])}</th>
                                 <th style="width:10%;">Total</th>
                             </tr>
                         </thead>
                         <tbody>${rowsHTML}</tbody>
                     </table>
-                    <div class="total-bar">Valor Total Geral Estimado (Médias × Quantidades): ${formatBRL(grandTotal)}</div>
+                    <div class="total-bar">Valor Total Geral Estimado (${escapeHTML(QUOTE_METHOD_LABELS[currentQuoteMethod])} × Quantidades): ${formatBRL(grandTotal)}</div>
+                    <div class="meta" style="margin-top:6px;">Metodologia de cálculo do preço de referência: <strong>${escapeHTML(QUOTE_METHOD_LABELS[currentQuoteMethod])}</strong> dos preços válidos (maiores que zero) de cada item.</div>
                     <script>window.onload = function() { setTimeout(() => window.print(), 250); };<\/script>
                 </body>
                 </html>
@@ -2547,15 +3069,16 @@
             const proto = document.getElementById('doc-protocolo').value || 'Não informado';
             const sec = document.getElementById('doc-secretaria').value || 'Não informada';
 
-            let validCount = 0, warnCount = 0, expiredCount = 0;
+            let validCount = 0, warnCount = 0, expiredCount = 0, nodateCount = 0;
 
             const rowsHTML = currentQuotes.map((q, idx) => {
                 const evalRes = evaluateQuoteStatus(q);
                 if (evalRes.status === 'valid') validCount++;
                 else if (evalRes.status === 'warning') warnCount++;
-                else expiredCount++;
+                else if (evalRes.status === 'expired') expiredCount++;
+                else nodateCount++;
 
-                const statusColor = evalRes.status === 'valid' ? '#15803d' : (evalRes.status === 'warning' ? '#b45309' : '#b91c1c');
+                const statusColor = { valid: '#15803d', warning: '#b45309', expired: '#b91c1c', nodate: '#64748b' }[evalRes.status] || '#64748b';
                 const srcInfo = q.sourceType ? `[${escapeHTML(q.sourceType)}] ` : '';
                 return `
                     <tr>
@@ -2605,6 +3128,7 @@
                         <div class="box"><strong>${validCount}</strong><br>Válidas</div>
                         <div class="box"><strong>${warnCount}</strong><br>Atenção (≤ 3 dias úteis)</div>
                         <div class="box"><strong>${expiredCount}</strong><br>Vencidas</div>
+                        <div class="box"><strong>${nodateCount}</strong><br>Sem validade informada</div>
                     </div>
                     <table>
                         <thead>
@@ -2770,13 +3294,13 @@
                     <td><textarea class="tbl-textarea" oninput="syncBaseItemFromProposal(${idx}, 'descricao', this.value)">${escapeHTML(item.descricao)}</textarea></td>
                     <td style="padding-top:11px;">${escapeHTML(item.unidade)}</td>
                     <td style="padding-top:11px;font-weight:700;">${escapeHTML(formatQtyBR(item.quantidade))}</td>
-                    <td style="padding-top:11px;color:var(--muted);">${formatBRL(item.precoEstimado)}</td>
+                    <td style="padding-top:11px;color:var(--muted);">${formatBRL(estUnitForItem(item))}</td>
                     <td>
-                        <input type="text" class="tbl-input prop-unit-input" data-item-id="${item.id}" data-qty="${item.quantidade}"
+                        <input type="text" class="tbl-input prop-unit-input" data-item-id="${escapeHTML(item.id)}" data-qty="${Number(item.quantidade) || 0}"
                             value="${escapeHTML(formatUnitInputBR(savedUnit))}" placeholder="0,00"
-                            oninput="onProposalUnitChange(this, '${item.id}')">
+                            oninput="onProposalUnitChange(this, ${jsArg(item.id)})">
                     </td>
-                    <td class="tbl-total-cell" id="prop_entry_total_${item.id}">${formatBRL(rowTotal)}</td>
+                    <td class="tbl-total-cell" id="prop_entry_total_${escapeHTML(item.id)}">${formatBRL(rowTotal)}</td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -2859,6 +3383,7 @@
                 });
             }
 
+            markDirty();
             updateProposalCountBadge();
 
             if (keepOpen) {
@@ -2874,6 +3399,7 @@
         function removeProposal(propId) {
             if (!confirm('Deseja excluir esta proposta recebida?')) return;
             currentProposals = currentProposals.filter(p => p.id !== propId);
+            markDirty();
             updateProposalCountBadge();
             renderProposalsReport();
         }
@@ -2896,9 +3422,7 @@
 
         function computeGlobalRanking() {
             const totalItemsCount = currentProposalItems.length;
-            const estimatedGlobal = roundMoney(
-                currentProposalItems.reduce((acc, it) => acc + calcLineTotal(it.quantidade, it.precoEstimado), 0)
-            );
+            const estimatedGlobal = computeEstimatedTotal(currentProposalItems, currentQuotes, currentQuoteMethod);
 
             const evaluated = currentProposals.map(prop => {
                 let totalGlobal = 0;
@@ -2929,7 +3453,15 @@
                 return a.totalGlobal - b.totalGlobal;
             });
 
-            return { ranking: evaluated, estimatedGlobal };
+            // Empate: mesmo valor global e mesma condição (completa/incompleta) que a 1ª colocada
+            const first = evaluated.find(r => r.totalGlobal > 0);
+            evaluated.forEach(r => {
+                r.tiedWithFirst = Boolean(first) && r !== first && r.totalGlobal > 0 &&
+                    r.totalGlobal === first.totalGlobal && r.isComplete === first.isComplete;
+            });
+            const hasTie = evaluated.some(r => r.tiedWithFirst);
+
+            return { ranking: evaluated, estimatedGlobal, hasTie };
         }
 
         function computeItemByItemRanking() {
@@ -2945,9 +3477,11 @@
                 };
             });
 
+            const tiedSeqs = [];
+
             const itemsResults = currentProposalItems.map(item => {
                 const qty = Number(item.quantidade) || 0;
-                const estUnit = Number(item.precoEstimado) || 0;
+                const estUnit = estUnitForItem(item);
                 const offers = [];
 
                 currentProposals.forEach(prop => {
@@ -2967,7 +3501,11 @@
 
                 offers.sort((a, b) => a.unitPrice - b.unitPrice);
 
-                if (offers.length > 0 && companyWonSummary[offers[0].propId]) {
+                const tie = offers.length > 1 && offers[0].unitPrice === offers[1].unitPrice;
+                if (tie) {
+                    // Empate no 1º lugar: o item fica sem vencedora até o desempate (art. 60 da Lei 14.133)
+                    tiedSeqs.push(item.seq);
+                } else if (offers.length > 0 && companyWonSummary[offers[0].propId]) {
                     companyWonSummary[offers[0].propId].wonItemsCount++;
                     companyWonSummary[offers[0].propId].wonTotalValue = roundMoney(
                         companyWonSummary[offers[0].propId].wonTotalValue + offers[0].totalPrice
@@ -2975,7 +3513,7 @@
                     companyWonSummary[offers[0].propId].wonSeqs.push(item.seq);
                 }
 
-                return { item, offers };
+                return { item, offers, tie, estUnit };
             });
 
             const winnersSummary = Object.values(companyWonSummary).sort((a, b) => {
@@ -2983,7 +3521,7 @@
                 return a.wonTotalValue - b.wonTotalValue;
             });
 
-            return { itemsResults, winnersSummary };
+            return { itemsResults, winnersSummary, tiedSeqs };
         }
 
         function renderProposalsReport() {
@@ -3005,7 +3543,7 @@
             }
 
             if (proposalRankingMode === 'global') {
-                const { ranking, estimatedGlobal } = computeGlobalRanking();
+                const { ranking, estimatedGlobal, hasTie } = computeGlobalRanking();
                 const firstValid = ranking.find(r => r.totalGlobal > 0);
                 const bestPrice = firstValid ? firstValid.totalGlobal : 0;
 
@@ -3013,7 +3551,9 @@
                     const pos = idx + 1;
                     const rankClass = pos === 1 && r.totalGlobal > 0 ? 'rank-1' : (pos === 2 ? 'rank-2' : (pos === 3 ? 'rank-3' : ''));
                     const badgeClass = pos === 1 && r.totalGlobal > 0 ? 'pos-1' : (pos === 2 ? 'pos-2' : (pos === 3 ? 'pos-3' : 'pos-other'));
-                    const posLabel = pos === 1 && r.totalGlobal > 0 ? '🥇 1º Lugar (Vencedora Global)' : (pos === 2 ? '🥈 2º Lugar' : (pos === 3 ? '🥉 3º Lugar' : `${pos}º Lugar`));
+                    let posLabel = pos === 1 && r.totalGlobal > 0 ? '🥇 1º Lugar (Vencedora Global)' : (pos === 2 ? '🥈 2º Lugar' : (pos === 3 ? '🥉 3º Lugar' : `${pos}º Lugar`));
+                    if (hasTie && pos === 1 && r.totalGlobal > 0) posLabel = '⚖️ 1º Lugar — EMPATE';
+                    else if (r.tiedWithFirst) posLabel = '⚖️ Empatada com o 1º lugar';
 
                     const diffFromFirst = r.totalGlobal > 0 && bestPrice > 0 && r.totalGlobal > bestPrice
                         ? roundMoney(r.totalGlobal - bestPrice)
@@ -3038,8 +3578,8 @@
                                 ${estimatedGlobal > 0 && r.totalGlobal > 0 ? `<div style="font-size:0.72rem;color:${r.diffEstimated <= 0 ? '#15803d' : '#b45309'};">${r.diffEstimated <= 0 ? 'Abaixo' : 'Acima'} do estimado (${formatBRL(Math.abs(r.diffEstimated))})</div>` : ''}
                             </div>
                             <div style="display:flex;gap:6px;">
-                                <button type="button" class="history-btn btn-open" onclick="closeProposalsReportModal(); openAddProposalModal('${r.id}')">Editar</button>
-                                <button type="button" class="history-btn btn-delete" onclick="removeProposal('${r.id}')">Excluir</button>
+                                <button type="button" class="history-btn btn-open" onclick="closeProposalsReportModal(); openAddProposalModal(${jsArg(r.id)})">Editar</button>
+                                <button type="button" class="history-btn btn-delete" onclick="removeProposal(${jsArg(r.id)})">Excluir</button>
                             </div>
                         </div>
                     `;
@@ -3050,10 +3590,11 @@
                         <span><strong>Critério:</strong> Julgamento pelo Menor Preço Global (${currentProposals.length} proposta(s))</span>
                         <span><strong>Valor Global Estimado:</strong> ${formatBRL(estimatedGlobal)}</span>
                     </div>
+                    ${hasTie ? `<div class="tie-banner">⚖️ Há EMPATE no menor preço global. Aplique os critérios de desempate do art. 60 da Lei 14.133/2021 antes de definir a vencedora.</div>` : ''}
                     ${cardsHTML}
                 `;
             } else {
-                const { itemsResults, winnersSummary } = computeItemByItemRanking();
+                const { itemsResults, winnersSummary, tiedSeqs } = computeItemByItemRanking();
 
                 const summaryCards = winnersSummary.map(w => `
                     <div style="border:1px solid ${w.wonItemsCount > 0 ? '#86efac' : '#e2e8f0'};background:${w.wonItemsCount > 0 ? '#f0fdf4' : '#f8fafc'};border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
@@ -3069,17 +3610,18 @@
                                 <div style="font-size:0.7rem;color:var(--muted);">Total dos Itens Vencidos</div>
                                 <strong style="font-size:0.95rem;color:#047857;">${formatBRL(w.wonTotalValue)}</strong>
                             </div>
-                            <button type="button" class="history-btn btn-open" onclick="closeProposalsReportModal(); openAddProposalModal('${w.id}')">Editar</button>
-                            <button type="button" class="history-btn btn-delete" onclick="removeProposal('${w.id}')">Excluir</button>
+                            <button type="button" class="history-btn btn-open" onclick="closeProposalsReportModal(); openAddProposalModal(${jsArg(w.id)})">Editar</button>
+                            <button type="button" class="history-btn btn-delete" onclick="removeProposal(${jsArg(w.id)})">Excluir</button>
                         </div>
                     </div>
                 `).join('');
 
-                const itemsHTML = itemsResults.map(({ item, offers }) => {
+                const itemsHTML = itemsResults.map(({ item, offers, tie, estUnit }) => {
                     const rows = offers.length
                         ? offers.map((off, i) => {
                             const pos = i + 1;
-                            const medal = pos === 1 ? '🥇 1º (Vencedora)' : (pos === 2 ? '🥈 2º' : (pos === 3 ? '🥉 3º' : `${pos}º`));
+                            const isTieTop = tie && off.unitPrice === offers[0].unitPrice;
+                            const medal = isTieTop ? '⚖️ 1º (Empate)' : (pos === 1 ? '🥇 1º (Vencedora)' : (pos === 2 ? '🥈 2º' : (pos === 3 ? '🥉 3º' : `${pos}º`)));
                             return `
                                 <tr class="${pos === 1 ? 'winner-row' : ''}">
                                     <td style="width:125px;">${medal}</td>
@@ -3094,8 +3636,8 @@
                     return `
                         <div class="item-winner-box">
                             <div class="item-winner-header">
-                                <span>Item ${escapeHTML(item.seq)} (Cód: ${escapeHTML(item.codigo || '-')} | TCE: ${escapeHTML(item.codigoTce || '-')}) — ${escapeHTML(item.descricao)}</span>
-                                <span style="white-space:nowrap;color:#475569;font-size:0.76rem;">Qtd: ${escapeHTML(formatQtyBR(item.quantidade))} ${escapeHTML(item.unidade)} | Est. Unit: ${formatBRL(item.precoEstimado)}</span>
+                                <span>Item ${escapeHTML(item.seq)} (Cód: ${escapeHTML(item.codigo || '-')} | TCE: ${escapeHTML(item.codigoTce || '-')}) — ${escapeHTML(item.descricao)}${tie ? '<span class="tie-badge">⚖️ Empate no 1º lugar</span>' : ''}</span>
+                                <span style="white-space:nowrap;color:#475569;font-size:0.76rem;">Qtd: ${escapeHTML(formatQtyBR(item.quantidade))} ${escapeHTML(item.unidade)} | Est. Unit: ${formatBRL(estUnit)}</span>
                             </div>
                             <table class="mini-rank-table">
                                 <thead>
@@ -3114,6 +3656,7 @@
 
                 container.innerHTML = `
                     <div style="margin-bottom:14px;">
+                        ${tiedSeqs.length ? `<div class="tie-banner">⚖️ Empate no 1º lugar no(s) item(ns) Seq: ${escapeHTML(tiedSeqs.join(', '))}. Esses itens não foram atribuídos a nenhuma empresa — aplique os critérios de desempate do art. 60 da Lei 14.133/2021.</div>` : ''}
                         <div style="font-size:0.82rem;font-weight:800;color:#075da9;margin-bottom:8px;">📌 Resumo Consolidado por Empresa (Critério: Menor Preço por Item):</div>
                         ${summaryCards}
                     </div>
@@ -3136,12 +3679,12 @@
             let bodyHTML = '';
 
             if (proposalRankingMode === 'global') {
-                const { ranking, estimatedGlobal } = computeGlobalRanking();
+                const { ranking, estimatedGlobal, hasTie } = computeGlobalRanking();
                 const rows = ranking.map((r, idx) => {
                     const pos = idx + 1;
                     return `
                         <tr style="${pos === 1 && r.totalGlobal > 0 ? 'background:#f0fdf4;font-weight:bold;' : ''}">
-                            <td>${pos}º Lugar ${pos === 1 && r.totalGlobal > 0 ? '(VENCEDORA)' : ''}</td>
+                            <td>${pos}º Lugar ${hasTie && (r.tiedWithFirst || (pos === 1 && r.totalGlobal > 0)) ? '(EMPATE — art. 60)' : (pos === 1 && r.totalGlobal > 0 ? '(VENCEDORA)' : '')}</td>
                             <td>${escapeHTML(r.empresaNome)}</td>
                             <td>${escapeHTML(r.empresaCnpj || '-')}</td>
                             <td>${r.quotedItems}/${r.totalItemsCount}</td>
@@ -3178,11 +3721,11 @@
                     </tr>
                 `).join('');
 
-                const detailBlocks = itemsResults.map(({ item, offers }) => {
+                const detailBlocks = itemsResults.map(({ item, offers, tie }) => {
                     const offerRows = offers.length
                         ? offers.map((o, idx) => `
                             <tr style="${idx === 0 ? 'background:#f0fdf4;font-weight:bold;' : ''}">
-                                <td>${idx + 1}º Lugar ${idx === 0 ? '(VENCEDORA)' : ''}</td>
+                                <td>${idx + 1}º Lugar ${tie && o.unitPrice === offers[0].unitPrice ? '(EMPATE — art. 60)' : (idx === 0 ? '(VENCEDORA)' : '')}</td>
                                 <td>${escapeHTML(o.empresaNome)}</td>
                                 <td>${escapeHTML(o.empresaCnpj || '-')}</td>
                                 <td>${formatBRL(o.unitPrice)}</td>
@@ -3280,6 +3823,7 @@
             formData['protocolo_numero'] = document.getElementById('doc-protocolo').value;
             formData['secretaria'] = document.getElementById('doc-secretaria').value;
             formData['protocolo_obs'] = document.getElementById('doc-protocolo-obs').value;
+            formData['inciso'] = document.getElementById('doc-inciso').value;
 
             const authSelected = document.querySelector('input[name="autenticacao_vias"]:checked');
             formData['autenticacao_vias'] = authSelected ? authSelected.value : '';
@@ -3307,7 +3851,9 @@
 
             const habilitacaoBlocos = [];
             const blocosElements = document.querySelectorAll('.habilitacao-bloco');
-            blocosElements.forEach((blocoEl, blocoIndex) => {
+            blocosElements.forEach((blocoEl, blocoPos) => {
+                // Usa o identificador fixo do bloco (corrige perda de dados ao remover empresas)
+                const blocoUid = blocoEl.dataset.uid ?? blocoPos;
                 const empresaNome = blocoEl.querySelector('.hab-empresa-nome').value;
                 const empresaCnpj = blocoEl.querySelector('.hab-empresa-cnpj').value;
                 const collapsed = blocoEl.dataset.collapsed === 'true';
@@ -3316,7 +3862,7 @@
                 const observacoes = {};
 
                 habilitacaoItemsData.forEach((item, itemIndex) => {
-                    const uniqueId = `hab_${blocoIndex}_i${itemIndex}`;
+                    const uniqueId = `hab_${blocoUid}_i${itemIndex}`;
                     const selected = document.querySelector(`input[name="${uniqueId}"]:checked`);
                     itens[itemIndex] = selected ? selected.value : '';
 
@@ -3335,7 +3881,7 @@
 
             const existingStatus = existingRecord?.status || 'Em andamento';
             const existingPub = existingRecord?.publicacao || null;
-            const createdAt = existingRecord?.createdAt || Date.now();
+            const createdAt = existingRecord?.createdAt || currentRecordCreatedAt || Date.now();
             const recordId = currentEditingId || Date.now().toString();
 
             return {
@@ -3350,22 +3896,54 @@
                 dotacoes: JSON.parse(JSON.stringify(currentDotacoes)),
                 quotes: JSON.parse(JSON.stringify(currentQuotes)),
                 proposalItems: JSON.parse(JSON.stringify(currentProposalItems)),
-                proposals: JSON.parse(JSON.stringify(currentProposals))
+                proposals: JSON.parse(JSON.stringify(currentProposals)),
+                quoteMethod: currentQuoteMethod,
+                updatedAt: Date.now(),
+                updatedBy: window.currentUserEmail || ''
             };
         }
 
+        // Retorna 'ok' (gravado no servidor), 'pending' (gravado localmente, sem internet) ou false (cancelado)
         async function saveDataSilently() {
             const title = document.getElementById('doc-title').value;
-            if (!title) return;
+            if (!title) {
+                alert('Informe o título do checklist antes de salvar.');
+                return false;
+            }
+            if (typeof window.cloudSaveRecord !== 'function' || !window.currentUserEmail) {
+                throw new Error('Você não está conectado. Faça login para salvar.');
+            }
 
             const history = window.cloudHistory || [];
             const existingRecord = currentEditingId ? history.find(h => h.id === currentEditingId) : null;
-            const record = buildRecordPayload(existingRecord);
 
-            if (typeof window.cloudSaveRecord === 'function') {
-                await window.cloudSaveRecord(record);
+            // Proteção contra sobrescrever o trabalho de outra pessoa
+            if (existingRecord && existingRecord.updatedAt && existingRecord.updatedAt !== loadedUpdatedAt) {
+                const who = existingRecord.updatedBy ? ` por ${existingRecord.updatedBy}` : ' por outro usuário';
+                const when = new Date(existingRecord.updatedAt).toLocaleString('pt-BR');
+                const proceed = confirm(`⚠️ CONFLITO DE EDIÇÃO\n\nEsta dispensa foi alterada${who} em ${when}, depois que você a abriu.\n\nSe salvar agora, as alterações dessa pessoa serão SUBSTITUÍDAS pelas suas.\n\nOK = salvar mesmo assim\nCancelar = não salvar (recomendado: anote suas mudanças, reabra a dispensa e aplique-as novamente)`);
+                if (!proceed) return false;
             }
+
+            const record = buildRecordPayload(existingRecord);
             currentEditingId = record.id;
+            loadedUpdatedAt = record.updatedAt;
+            currentRecordCreatedAt = record.createdAt;
+
+            const writePromise = window.cloudSaveRecord(record);
+            const result = await Promise.race([
+                writePromise.then(() => 'ok'),
+                new Promise(resolve => setTimeout(() => resolve('pending'), 6000))
+            ]);
+            if (result === 'pending') {
+                writePromise.catch(err => {
+                    console.error(err);
+                    markDirty();
+                    alert('Erro ao sincronizar com o banco: ' + err.message);
+                });
+            }
+            markClean();
+            return result;
         }
 
         async function saveData() {
@@ -3375,8 +3953,12 @@
                     saveBtn.disabled = true;
                     saveBtn.textContent = 'Salvando...';
                 }
-                await saveDataSilently();
-                alert('Questionário salvo com sucesso!');
+                const result = await saveDataSilently();
+                if (result === 'ok') {
+                    alert('Questionário salvo com sucesso!');
+                } else if (result === 'pending') {
+                    alert('💾 Salvo neste computador.\n\nNo momento não há conexão com o banco: o registro será enviado automaticamente quando a internet voltar. Mantenha a página aberta até o status mostrar "☁️ Sincronizado".');
+                }
             } catch (e) {
                 console.error(e);
                 alert('Erro ao salvar na nuvem: ' + e.message);
@@ -3391,6 +3973,7 @@
         function renderHistory() {
             const list = document.getElementById('history-list');
             list.innerHTML = '';
+            renderValuePanel();
             const history = window.cloudHistory || [];
             const searchTerm = (document.getElementById('history-search')?.value || '').toLowerCase().trim();
 
@@ -3530,7 +4113,7 @@
                     quotesCount ? `${quotesCount} cotação(ões)` : '',
                     propsCount ? `${propsCount} proposta(s)` : ''
                 ].filter(Boolean).join(' • ');
-                date.textContent = `Salvo em: ${record.date}${extras ? ` • ${extras}` : ''}`;
+                date.textContent = `Salvo em: ${record.date}${record.updatedBy ? ` por ${record.updatedBy}` : ''}${extras ? ` • ${extras}` : ''}`;
 
                 info.appendChild(titleRow);
                 info.appendChild(badgeContainer);
@@ -3575,12 +4158,54 @@
             document.getElementById('pub-modal-title').textContent = `Processo: ${record.title}`;
             document.getElementById('pub-start-date').value = record.publicacao?.start || '';
             document.getElementById('pub-end-date').value = record.publicacao?.end || '';
+            updatePubInfo();
             document.getElementById('pub-modal').classList.add('show');
         }
 
         function closePubModal() {
             document.getElementById('pub-modal').classList.remove('show');
             activePubRecordId = null;
+        }
+
+        function getPubBusinessDays() {
+            const start = document.getElementById('pub-start-date').value;
+            const end = document.getElementById('pub-end-date').value;
+            if (!start || !end) return null;
+            return countBusinessDays(new Date(start + 'T12:00:00'), new Date(end + 'T12:00:00'));
+        }
+
+        function updatePubInfo() {
+            const el = document.getElementById('pub-info');
+            if (!el) return;
+            const bd = getPubBusinessDays();
+            if (bd === null) {
+                el.className = 'pub-info';
+                el.textContent = `Informe a data de início. O botão "+3 dias úteis" calcula o término mínimo (art. 75, §3º).`;
+                return;
+            }
+            if (bd < 0) {
+                el.className = 'pub-info warn';
+                el.textContent = '⚠️ A data de término é anterior à data de início.';
+                return;
+            }
+            if (bd >= PRAZO_MIN_AVISO_DIAS_UTEIS) {
+                el.className = 'pub-info ok';
+                el.textContent = `✅ ${bd} dia(s) útil(eis) de divulgação — contados a partir do dia seguinte ao início (art. 183), sem fins de semana e feriados.`;
+            } else {
+                el.className = 'pub-info warn';
+                el.textContent = `⚠️ Apenas ${bd} dia(s) útil(eis). O art. 75, §3º, prevê aviso por no mínimo ${PRAZO_MIN_AVISO_DIAS_UTEIS} dias úteis.`;
+            }
+        }
+
+        function autoFillPubEnd() {
+            const start = document.getElementById('pub-start-date').value;
+            if (!start) {
+                alert('Informe primeiro a data de início da publicação.');
+                return;
+            }
+            const end = addBusinessDays(new Date(start + 'T12:00:00'), PRAZO_MIN_AVISO_DIAS_UTEIS);
+            document.getElementById('pub-end-date').value = toISODate(end);
+            updatePubInfo();
         }
 
         async function savePubDates() {
@@ -3596,6 +4221,11 @@
             if (end < start) {
                 alert('A data de término não pode ser anterior à data de início.');
                 return;
+            }
+
+            const bd = getPubBusinessDays();
+            if (bd !== null && bd < PRAZO_MIN_AVISO_DIAS_UTEIS) {
+                if (!confirm(`⚠️ O período informado tem apenas ${bd} dia(s) útil(eis), menos que o mínimo de ${PRAZO_MIN_AVISO_DIAS_UTEIS} previsto no art. 75, §3º.\n\nDeseja salvar mesmo assim?`)) return;
             }
 
             try {
@@ -3664,11 +4294,46 @@
             if (event.target === document.getElementById('report-proposals-modal')) closeProposalsReportModal();
         }
 
-        function openRecord(record) {
+        function openRecord(record, force = false) {
+            if (!force && formDirty) {
+                if (!confirm('Há alterações não salvas no formulário atual.\n\nDeseja descartá-las e abrir esta dispensa?')) return;
+            }
             currentEditingId = record.id;
+            loadedUpdatedAt = record.updatedAt || null;
+            currentRecordCreatedAt = record.createdAt || null;
             document.getElementById('doc-title').value = record.title;
             renderForm(record);
+            markClean();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Chamado pelo Firebase quando OUTRO usuário salva a dispensa que está aberta nesta tela
+        function onRemoteRecordModified(id, data) {
+            if (!currentEditingId || id !== currentEditingId) return;
+            if (!data || !data.updatedAt || data.updatedAt === loadedUpdatedAt) return;
+            if (remoteConflictPrompting) return;
+            remoteConflictPrompting = true;
+            setTimeout(() => {
+                try {
+                    const who = data.updatedBy ? ` por ${data.updatedBy}` : ' por outro usuário';
+                    const msg = formDirty
+                        ? `🔄 A dispensa que você está editando acabou de ser alterada${who}.\n\nVocê também tem alterações NÃO salvas.\n\nOK = descartar as suas e carregar a versão nova\nCancelar = continuar editando (ao salvar, o sistema vai avisar do conflito)`
+                        : `🔄 A dispensa que você está vendo acabou de ser alterada${who}.\n\nDeseja carregar a versão atualizada?`;
+                    if (confirm(msg)) {
+                        const fresh = (window.cloudHistory || []).find(h => h.id === id) || { id, ...data };
+                        openRecord(fresh, true);
+                    }
+                } finally {
+                    remoteConflictPrompting = false;
+                }
+            }, 50);
+        }
+
+        function onRemoteRecordRemoved(id) {
+            if (id === pendingDeleteId) return;
+            if (currentEditingId && id === currentEditingId) {
+                setTimeout(() => alert('⚠️ A dispensa que você está editando foi EXCLUÍDA por outro usuário.\n\nSe você clicar em "Salvar Registro", ela será recriada com o conteúdo da sua tela.'), 50);
+            }
         }
 
         async function deleteRecord(id) {
@@ -3677,18 +4342,21 @@
 
             if (!record) return;
 
-            const confirmed = confirm(`Deseja realmente excluir a dispensa "${record.title}" para todos os usuários?\n\nEssa ação não poderá ser desfeita.`);
+            const confirmed = confirm(`Deseja realmente excluir a dispensa "${record.title}" para todos os usuários?\n\nEssa ação não poderá ser desfeita. Dica: exporte um backup antes.`);
             if (!confirmed) return;
 
             try {
+                pendingDeleteId = id;
                 if (typeof window.cloudDeleteRecord === 'function') {
                     await window.cloudDeleteRecord(id);
                 }
                 if (currentEditingId === id) {
-                    clearForm();
+                    clearForm(true);
                 }
             } catch (e) {
                 alert('Erro ao excluir registro: ' + e.message);
+            } finally {
+                setTimeout(() => { pendingDeleteId = null; }, 2000);
             }
         }
 
@@ -3717,7 +4385,8 @@
             const formData = record.data || record;
             const protocoloNum = formData['protocolo_numero'] ? `Nº de Protocolo: ${escapeHTML(formData['protocolo_numero'])}` : '';
             const secretariaSigla = formData['secretaria'] ? `Secretaria Demandante: ${escapeHTML(formData['secretaria'])}` : '';
-            const metaDetails = [protocoloNum, secretariaSigla].filter(Boolean).join(' | ');
+            const incisoInfo = formData['inciso'] ? `Enquadramento: ${INCISO_LABELS[formData['inciso']] || escapeHTML(formData['inciso'])}` : '';
+            const metaDetails = [protocoloNum, secretariaSigla, incisoInfo].filter(Boolean).join(' | ');
             const protoObs = (formData['protocolo_obs'] || '').trim();
             const authStatus = formData['autenticacao_vias'] || 'Não informado';
             const authObs = (formData['autenticacao_vias_observation'] || '').trim();
@@ -3873,30 +4542,27 @@
 
             if (Array.isArray(record.proposalItems) && record.proposalItems.length > 0 && Array.isArray(record.quotes) && record.quotes.some(q => q.precos && Object.values(q.precos).some(v => Number(v) > 0))) {
                 let grandTotalQuotes = 0;
+                const recMethod = QUOTE_METHOD_LABELS[record.quoteMethod] ? record.quoteMethod : 'media';
                 const quoteMatrixRows = record.proposalItems.map(it => {
                     const qty = Number(it.quantidade) || 0;
-                    let sum = 0, cnt = 0;
-                    record.quotes.forEach(q => {
-                        const v = Number(q.precos && q.precos[it.id]) || 0;
-                        if (v > 0) { sum += v; cnt++; }
-                    });
-                    const avg = cnt > 0 ? roundMoney(sum / cnt) : 0;
-                    const tot = calcLineTotal(qty, avg);
+                    const st = calcQuoteItemStats(it, record.quotes, recMethod);
+                    const avg = st.avg;
+                    const tot = st.total;
                     grandTotalQuotes = roundMoney(grandTotalQuotes + tot);
                     return `<tr>
                         <td class="col-doc">Item ${escapeHTML(it.seq)} (Ágilli: ${escapeHTML(it.codigo || '-')} | TCE: ${escapeHTML(it.codigoTce || '-')}) — ${escapeHTML(it.descricao)} (Qtd: ${escapeHTML(formatQtyBR(qty))} ${escapeHTML(it.unidade)})</td>
-                        <td class="col-sit">Média: <strong>${formatBRL(avg)}</strong><br>Total: <strong>${formatBRL(tot)}</strong></td>
+                        <td class="col-sit">${QUOTE_METHOD_LABELS[recMethod]}: <strong>${formatBRL(avg)}</strong><br>Total: <strong>${formatBRL(tot)}</strong></td>
                     </tr>`;
                 }).join('');
 
                 sectionsHTML += `
-                    <h2>Mapa de Cotações — Média e Total Estimado (Geral: ${formatBRL(grandTotalQuotes)})</h2>
+                    <h2>Mapa de Cotações — ${QUOTE_METHOD_LABELS[recMethod]} e Total Estimado (Geral: ${formatBRL(grandTotalQuotes)})</h2>
                     <table>
                         <colgroup>
                             <col style="width: 72%;">
                             <col style="width: 28%;">
                         </colgroup>
-                        <thead><tr><th class="col-doc">Item / Códigos / Quantidade</th><th class="col-sit">Média Unitária e Total</th></tr></thead>
+                        <thead><tr><th class="col-doc">Item / Códigos / Quantidade</th><th class="col-sit">Preço de Referência e Total</th></tr></thead>
                         <tbody>${quoteMatrixRows}</tbody>
                     </table>
                 `;
@@ -4019,21 +4685,29 @@
                 .replace(/'/g, '&#039;');
         }
 
-        function clearForm() {
+        function clearForm(force = false) {
+            if (!force && formDirty) {
+                if (!confirm('Há alterações não salvas.\n\nDeseja descartá-las e começar um novo formulário?')) return;
+            }
             currentEditingId = null;
+            loadedUpdatedAt = null;
+            currentRecordCreatedAt = null;
             currentDotacoes = [];
             currentQuotes = [];
             currentProposalItems = [];
             currentProposals = [];
+            currentQuoteMethod = 'media';
             document.getElementById('doc-title').value = "Check List - Dispensa de Licitação Art nº 75, Incisos I e II";
             document.getElementById('doc-protocolo').value = '';
             document.getElementById('doc-secretaria').value = '';
+            document.getElementById('doc-inciso').value = '';
             document.getElementById('doc-protocolo-obs').value = '';
             document.getElementById('proto-obs-wrapper').classList.add('hidden');
             document.getElementById('proto-obs-btn').classList.remove('active');
             document.getElementById('proto-obs-btn').textContent = '📝 Observação';
             restoreAuthSection({});
             renderForm();
+            markClean();
         }
 
         async function importHistoryToFirebase(event) {
@@ -4066,6 +4740,10 @@
                     return;
                 }
 
+                if (!confirm(`Importar ${validRecords.length} dispensa(s) para o banco compartilhado?
+
+Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo.`)) return;
+
                 if (labelEl) {
                     labelEl.style.pointerEvents = 'none';
                     labelEl.style.opacity = '0.7';
@@ -4094,7 +4772,10 @@
                         dotacoes: Array.isArray(rec.dotacoes) ? rec.dotacoes : [],
                         quotes: Array.isArray(rec.quotes) ? rec.quotes : [],
                         proposalItems: Array.isArray(rec.proposalItems) ? rec.proposalItems : [],
-                        proposals: Array.isArray(rec.proposals) ? rec.proposals : []
+                        proposals: Array.isArray(rec.proposals) ? rec.proposals : [],
+                        quoteMethod: QUOTE_METHOD_LABELS[rec.quoteMethod] ? rec.quoteMethod : 'media',
+                        updatedAt: Date.now(),
+                        updatedBy: window.currentUserEmail || ''
                     };
 
                     await window.cloudSaveRecord(payload);
@@ -4115,9 +4796,182 @@
             }
         }
 
+        // ==========================================
+        // PAINEL DO PROCESSO (limites, fracionamento, dotações, pesquisa de preços)
+        // ==========================================
+
+        function getLimitesAno(year) {
+            const y = Number(year) || new Date().getFullYear();
+            if (LIMITES_DISPENSA[y]) return { ...LIMITES_DISPENSA[y], ano: y, desatualizado: false };
+            const anos = Object.keys(LIMITES_DISPENSA).map(Number).sort((a, b) => b - a);
+            const usado = anos.find(a => a <= y) || anos[anos.length - 1];
+            return { ...LIMITES_DISPENSA[usado], ano: usado, desatualizado: true };
+        }
+
+        function recordYear(record) {
+            const t = Number(record && record.createdAt);
+            return (t ? new Date(t) : new Date()).getFullYear();
+        }
+
+        function computeAcumuladoSecretaria(sec, inciso, year) {
+            let total = 0, count = 0, semInciso = 0;
+            (window.cloudHistory || []).forEach(r => {
+                if (r.id === currentEditingId) return;
+                const d = r.data || {};
+                if (d.secretaria !== sec) return;
+                if (['Cancelada', 'Fracassada'].includes(r.status)) return;
+                if (recordYear(r) !== year) return;
+                if (!d.inciso) { semInciso++; return; }
+                if (d.inciso !== inciso) return;
+                total = roundMoney(total + computeEstimatedTotal(r.proposalItems, r.quotes, r.quoteMethod));
+                count++;
+            });
+            return { total, count, semInciso };
+        }
+
+        function renderValuePanel() {
+            const el = document.getElementById('value-panel');
+            if (!el) return;
+            const inciso = document.getElementById('doc-inciso')?.value || '';
+            const sec = document.getElementById('doc-secretaria')?.value || '';
+            const year = currentProcessYear();
+            const lim = getLimitesAno(year);
+            const limite = inciso ? lim[inciso] : 0;
+            const estimado = computeEstimatedTotal(currentProposalItems, currentQuotes, currentQuoteMethod);
+            const dotTotal = roundMoney(currentDotacoes.reduce((a, d) => a + (Number(d.valor) || 0), 0));
+            const alerts = [];
+            let acumuladoValue = '—';
+            let acumuladoSmall = 'Selecione secretaria e enquadramento';
+
+            if (lim.desatualizado) {
+                alerts.push(['warn', `Os limites de ${year} ainda não foram cadastrados no sistema — usando os de ${lim.ano} (${lim.fonte}). Atualize a tabela LIMITES_DISPENSA no código.`]);
+            }
+            if (!inciso) {
+                alerts.push(['info', 'Selecione o Enquadramento (Art. 75, I ou II) para o sistema conferir os limites de valor e o fracionamento.']);
+            } else if (estimado > 0) {
+                if (estimado > limite) alerts.push(['danger', `Valor estimado (${formatBRL(estimado)}) ULTRAPASSA o limite do ${INCISO_LABELS[inciso]} (${formatBRL(limite)}).`]);
+                else if (estimado > limite * 0.9) alerts.push(['warn', `Valor estimado acima de 90% do limite do ${INCISO_LABELS[inciso]}.`]);
+            }
+
+            if (inciso && sec) {
+                const ac = computeAcumuladoSecretaria(sec, inciso, year);
+                const soma = roundMoney(ac.total + estimado);
+                acumuladoValue = formatBRL(soma);
+                acumuladoSmall = `${ac.count} outra(s) dispensa(s) da ${sec} em ${year} + esta`;
+                if (soma > limite) {
+                    alerts.push(['danger', `Atenção ao fracionamento (art. 75, §1º): a soma das dispensas da ${sec} em ${year} pelo ${INCISO_LABELS[inciso]} chega a ${formatBRL(soma)}, acima de ${formatBRL(limite)}. Verifique se os objetos são do mesmo ramo de atividade.`]);
+                }
+                if (ac.semInciso) {
+                    alerts.push(['info', `${ac.semInciso} dispensa(s) da ${sec} em ${year} estão sem enquadramento e não entraram na soma. Abra-as e selecione o inciso.`]);
+                }
+            }
+
+            if (dotTotal > 0 && estimado > 0 && dotTotal < estimado) {
+                alerts.push(['warn', `As dotações (${formatBRL(dotTotal)}) não cobrem o valor estimado (${formatBRL(estimado)}) — faltam ${formatBRL(estimado - dotTotal)}.`]);
+            }
+
+            const itemStats = currentProposalItems.map(it => calcQuoteItemStats(it));
+            const hasAnyPrice = itemStats.some(st => st.count > 0);
+            if (hasAnyPrice) {
+                const poucos = itemStats.filter(st => st.count < MIN_PRECOS_POR_ITEM).length;
+                if (poucos) alerts.push(['warn', `${poucos} item(ns) com menos de ${MIN_PRECOS_POR_ITEM} preços na pesquisa. Se não for possível obter mais, junte a justificativa ao processo.`]);
+                const discrep = itemStats.reduce((a, st) => a + st.outliers, 0);
+                if (discrep) alerts.push(['warn', `${discrep} preço(s) discrepante(s) no Mapa de Cotações (destacados em amarelo). Faça a análise crítica e considere usar a mediana.`]);
+            }
+
+            const qStatus = currentQuotes.map(evaluateQuoteStatus);
+            const vencidas = qStatus.filter(q => q.status === 'expired').length;
+            const atencao = qStatus.filter(q => q.status === 'warning').length;
+            const semData = qStatus.filter(q => q.status === 'nodate').length;
+            if (vencidas) alerts.push(['danger', `${vencidas} cotação(ões) vencida(s).`]);
+            if (atencao) alerts.push(['warn', `${atencao} cotação(ões) vencendo em até 3 dias úteis.`]);
+            if (semData && hasAnyPrice) alerts.push(['info', `${semData} cotação(ões) sem validade informada — use o botão 📅 no Mapa de Cotações.`]);
+
+            const icons = { info: 'ℹ️', ok: '✅', warn: '⚠️', danger: '⛔' };
+            el.innerHTML = `
+                <div class="panel-title">📊 Painel do Processo <small>Limites ${lim.ano} — ${escapeHTML(lim.fonte)}</small></div>
+                <div class="panel-grid">
+                    <div class="panel-box"><span>Valor estimado (${escapeHTML(QUOTE_METHOD_LABELS[currentQuoteMethod])})</span><strong>${formatBRL(estimado)}</strong><small>${currentProposalItems.length} item(ns)</small></div>
+                    <div class="panel-box"><span>Dotações</span><strong>${formatBRL(dotTotal)}</strong><small>${currentDotacoes.length} dotação(ões)</small></div>
+                    <div class="panel-box"><span>Limite ${inciso ? INCISO_LABELS[inciso] : 'da dispensa'}</span><strong>${inciso ? formatBRL(limite) : '—'}</strong><small>${inciso ? (estimado > 0 ? `${Math.round(estimado / limite * 100)}% utilizado` : 'sem valor estimado') : 'selecione o enquadramento'}</small></div>
+                    <div class="panel-box"><span>Acumulado secretaria/ano</span><strong>${acumuladoValue}</strong><small>${escapeHTML(acumuladoSmall)}</small></div>
+                </div>
+                ${alerts.map(([t, m]) => `<div class="panel-alert ${t}">${icons[t]} ${escapeHTML(m)}</div>`).join('')}
+            `;
+        }
+
+        // ==========================================
+        // ALTERAÇÕES NÃO SALVAS
+        // ==========================================
+
+        function markDirty() { formDirty = true; }
+        function markClean() { formDirty = false; }
+        function isFormDirty() { return formDirty; }
+
+        ['input', 'change'].forEach(evt => document.addEventListener(evt, (e) => {
+            const t = e.target;
+            if (!t || !t.closest) return;
+            if (t.closest('#pub-modal') || t.closest('#auth-overlay') || t.closest('.history-container')) return;
+            if (t.closest('.app-container') || t.closest('.modal-overlay')) markDirty();
+        }, true));
+
+        window.addEventListener('beforeunload', (e) => {
+            if (formDirty) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        // ==========================================
+        // BACKUP (EXPORTAR HISTÓRICO)
+        // ==========================================
+
+        function exportHistoryJSON() {
+            const history = window.cloudHistory || [];
+            if (!history.length) {
+                alert('Não há dispensas para exportar (verifique se você está conectado).');
+                return;
+            }
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                exportedBy: window.currentUserEmail || '',
+                total: history.length,
+                records: history
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const d = new Date();
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-dispensas-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            try { localStorage.setItem('ultimoBackupDispensas', String(Date.now())); } catch (e) { /* navegador sem armazenamento */ }
+            renderBackupHint();
+        }
+
+        function renderBackupHint() {
+            const el = document.getElementById('backup-hint');
+            if (!el) return;
+            let last = 0;
+            try { last = Number(localStorage.getItem('ultimoBackupDispensas')) || 0; } catch (e) { last = 0; }
+            if (!last) {
+                el.className = 'backup-hint warn';
+                el.textContent = '⚠️ Nenhum backup feito neste computador. Exporte um backup periodicamente.';
+                return;
+            }
+            const days = Math.floor((Date.now() - last) / 86400000);
+            el.className = 'backup-hint' + (days > 7 ? ' warn' : '');
+            el.textContent = `${days > 7 ? '⚠️ ' : '💾 '}Último backup neste computador: ${new Date(last).toLocaleDateString('pt-BR')} (${days === 0 ? 'hoje' : `há ${days} dia(s)`}).`;
+        }
+
         setupAuthRadios();
         renderForm();
         renderHistory();
+        renderBackupHint();
+        markClean();
     </script>
 </body>
 </html>
