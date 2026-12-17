@@ -563,7 +563,7 @@
         <button type="button" class="module-btn" data-module="dispensas" onclick="setModule('dispensas')">📄 Dispensas<small>Art. 75, I e II</small></button>
         <button type="button" class="module-btn" data-module="inexigibilidades" onclick="setModule('inexigibilidades')">⚖️ Inexigibilidades<small>PJ, PF e Locação de Imóvel</small></button>
         <button type="button" class="module-btn" data-module="adesoes" onclick="setModule('adesoes')">🤝 Adesões e Participações<small>Adesão a ARP e Participação (IRP)</small></button>
-        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 17/12/2026 (2)</span>
+        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 17/12/2026 (3)</span>
     </nav>
 
     <div id="mod-dispensas">
@@ -5885,8 +5885,7 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
             autorizacao: { text: "Autorização do Gestor;" },
             parecer: { text: "Parecer Jurídico;" },
             atend_parecer: { text: "Atendimento do Parecer Jurídico;" },
-            ratificacao: { text: "Termo de ratificação;" },
-            publicacao_contrato: { text: "Publicação do extrato do contrato no PNCP;" }
+            ratificacao: { text: "Termo de ratificação;" }
         };
 
         // Fundamentos de inexigibilidade (art. 74). Itens com "fund" só aparecem no fundamento correspondente.
@@ -5911,7 +5910,7 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
         const PLANEJAMENTO = ['oficio', 'etp', 'pca', 'mapa_risco', 'tr', 'dotacao'];
         const JUSTIFICATIVAS_INEX = ['just_necessidade', 'just_fornecedor', 'just_preco', 'just_vantajosidade', 'decl_sem_ata', 'decl_sancoes', 'rel_agiliblue'];
         const SEC_FINAL_INEX = { section: "Superintendência de Compras e Licitação", allowDate: false, items: ['autorizacao', 'parecer', 'atend_parecer', 'ratificacao'] };
-        const SEC_FINAL_RP = { section: "Superintendência de Compras e Licitação", allowDate: false, items: ['autorizacao', 'parecer', 'atend_parecer', 'publicacao_contrato'] };
+        const SEC_FINAL_RP = { section: "Superintendência de Compras e Licitação", allowDate: false, items: ['parecer', 'atend_parecer'] };
         const OFICIO_DEMANDANTE = { id: 'oficio', text: "Ofício da secretaria demandante;" };
         const CONTRATO_SOCIAL_ESTATUTO = { id: 'contrato_social', text: "Cópia do contrato social ou estatuto e a última alteração (se houver);" };
         const LOC_JUSTIFICATIVAS = [
