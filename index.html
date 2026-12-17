@@ -543,6 +543,7 @@
         .module-btn.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(5,113,238,.25)}
         .module-btn.active small{color:rgba(255,255,255,.85)}
         #mod-processos .modalidade-selector{margin-top:0}
+        .module-version{flex-basis:100%;text-align:right;font-size:.68rem;font-weight:700;color:var(--muted);margin:-4px 4px 0}
     </style>
 </head>
 <body>
@@ -562,6 +563,7 @@
         <button type="button" class="module-btn" data-module="dispensas" onclick="setModule('dispensas')">📄 Dispensas<small>Art. 75, I e II</small></button>
         <button type="button" class="module-btn" data-module="inexigibilidades" onclick="setModule('inexigibilidades')">⚖️ Inexigibilidades<small>PJ, PF e Locação de Imóvel</small></button>
         <button type="button" class="module-btn" data-module="adesoes" onclick="setModule('adesoes')">🤝 Adesões e Participações<small>Adesão a ARP e Participação (IRP)</small></button>
+        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 17/12/2026</span>
     </nav>
 
     <div id="mod-dispensas">
@@ -5839,17 +5841,8 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
                 text: "Matrícula atualizada do imóvel;",
                 validityRule: { type: 'days', days: 30, label: 'Matrícula do Imóvel (30 dias)', startLabel: 'Data de emissão da certidão *', description: 'A certidão de matrícula do imóvel possui validade de 30 dias corridos a partir da emissão.' }
             },
-            onus_reais: {
-                text: "Certidão de ônus reais do imóvel;",
-                validityRule: { type: 'days', days: 30, label: 'Certidão de Ônus Reais (30 dias)', startLabel: 'Data de emissão da certidão *', description: 'A certidão de ônus reais possui validade de 30 dias corridos a partir da emissão.' }
-            },
             bci: { text: "BCI;", noDate: true },
-            iptu: { text: "Certidão negativa de débitos de IPTU do imóvel;" },
             laudo_avaliacao: { text: "Laudo de avaliação prévia do imóvel: valor, estado de conservação, custos de adaptações e prazo de amortização dos investimentos (art. 74, §5º, I);", noDate: true },
-            habite_se: { text: "Habite-se do imóvel;", noDate: true },
-            avcb: { text: "Certificado/alvará do Corpo de Bombeiros do imóvel;" },
-            acessibilidade: { text: "Laudo/declaração de acessibilidade do imóvel (quando exigido para o uso pretendido);", noDate: true },
-            procuracao: { text: "Procuração do representante ou contrato com a imobiliária (quando o locador for representado);", noDate: true },
 
             // --- Adesão / Registro de preços ---
             arp: {
@@ -5893,7 +5886,6 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
             parecer: { text: "Parecer Jurídico;" },
             atend_parecer: { text: "Atendimento do Parecer Jurídico;" },
             ratificacao: { text: "Termo de ratificação;" },
-            publicacao_inex: { text: "Publicação do ato que autoriza a contratação direta ou do extrato do contrato no PNCP e no sítio oficial (art. 72, parágrafo único);" },
             publicacao_contrato: { text: "Publicação do extrato do contrato no PNCP;" }
         };
 
@@ -5918,7 +5910,7 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
         const CERTIDOES_PF = ['ceis', { id: 'tce', text: PF_LOCAL.tce }, 'tcu'];
         const PLANEJAMENTO = ['oficio', 'etp', 'pca', 'mapa_risco', 'tr', 'dotacao'];
         const JUSTIFICATIVAS_INEX = ['just_necessidade', 'just_fornecedor', 'just_preco', 'just_vantajosidade', 'decl_sem_ata', 'decl_sancoes', 'rel_agiliblue'];
-        const SEC_FINAL_INEX = { section: "Superintendência de Compras e Licitação", allowDate: false, items: ['autorizacao', 'parecer', 'atend_parecer', 'ratificacao', 'publicacao_inex'] };
+        const SEC_FINAL_INEX = { section: "Superintendência de Compras e Licitação", allowDate: false, items: ['autorizacao', 'parecer', 'atend_parecer', 'ratificacao'] };
         const SEC_FINAL_RP = { section: "Superintendência de Compras e Licitação", allowDate: false, items: ['autorizacao', 'parecer', 'atend_parecer', 'publicacao_contrato'] };
         const OFICIO_DEMANDANTE = { id: 'oficio', text: "Ofício da secretaria demandante;" };
         const CONTRATO_SOCIAL_ESTATUTO = { id: 'contrato_social', text: "Cópia do contrato social ou estatuto e a última alteração (se houver);" };
@@ -5927,10 +5919,9 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
             { id: 'just_fornecedor', text: "Justificativa da escolha do imóvel/locador;" },
             'just_preco', 'just_vantajosidade', 'cert_inexist', 'just_singularidade', 'decl_sancoes', 'rel_agiliblue'
         ];
-        const LOC_IMOVEL = ['matricula', 'onus_reais', 'bci', 'iptu', 'laudo_avaliacao', 'habite_se', 'avcb', 'acessibilidade', 'procuracao'];
+        const LOC_IMOVEL = ['matricula', 'bci', 'laudo_avaliacao'];
         const LOC_PESQUISA = [
-            { id: 'orcamento', text: "Pesquisa de valores de locação de imóveis semelhantes na região (quando houver);" },
-            { id: 'orc_solicitacao', text: "Comprovação de consulta a imobiliárias/proprietários via e-mail ou ofício (quando houver);" }
+            { id: 'orc_solicitacao', text: "Comprovação de consulta a imobiliárias/proprietários via e-mail ou ofício (quando houver);", hasQuoteAction: true }
         ];
         const LOC_FLUXO = { id: 'fluxo', text: "Fluxo da modalidade (verificar se o item tem cadastro, fazer a lista no sistema informando itens e quantidades e informar a dotação)." };
 
