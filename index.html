@@ -563,7 +563,7 @@
         <button type="button" class="module-btn" data-module="dispensas" onclick="setModule('dispensas')">📄 Dispensas<small>Art. 75, I e II</small></button>
         <button type="button" class="module-btn" data-module="inexigibilidades" onclick="setModule('inexigibilidades')">⚖️ Inexigibilidades<small>PJ, PF e Locação de Imóvel</small></button>
         <button type="button" class="module-btn" data-module="adesoes" onclick="setModule('adesoes')">🤝 Adesões e Participações<small>Adesão a ARP e Participação (IRP)</small></button>
-        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 17/12/2026</span>
+        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 17/12/2026 (2)</span>
     </nav>
 
     <div id="mod-dispensas">
@@ -5921,7 +5921,8 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
         ];
         const LOC_IMOVEL = ['matricula', 'bci', 'laudo_avaliacao'];
         const LOC_PESQUISA = [
-            { id: 'orc_solicitacao', text: "Comprovação de consulta a imobiliárias/proprietários via e-mail ou ofício (quando houver);", hasQuoteAction: true }
+            { id: 'orcamento', text: "Orçamentos válido (contendo todos itens solicitados); (Orçamentos para média);" },
+            { id: 'orc_solicitacao', text: "Comprovação de solicitação de orçamento via e-mail ou ofício;" }
         ];
         const LOC_FLUXO = { id: 'fluxo', text: "Fluxo da modalidade (verificar se o item tem cadastro, fazer a lista no sistema informando itens e quantidades e informar a dotação)." };
 
