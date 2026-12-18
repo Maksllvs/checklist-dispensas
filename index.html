@@ -565,7 +565,7 @@
         <button type="button" class="module-btn" data-module="dispensas" onclick="setModule('dispensas')">📄 Dispensas<small>Art. 75, I e II</small></button>
         <button type="button" class="module-btn" data-module="inexigibilidades" onclick="setModule('inexigibilidades')">⚖️ Inexigibilidades<small>PJ, PF e Locação de Imóvel</small></button>
         <button type="button" class="module-btn" data-module="adesoes" onclick="setModule('adesoes')">🤝 Adesões e Participações<small>Adesão a ARP e Participação (IRP)</small></button>
-        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 18/12/2026</span>
+        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 18/12/2026 (2)</span>
     </nav>
 
     <div id="mod-dispensas">
@@ -2700,10 +2700,10 @@
             return escapeHTML(JSON.stringify(String(value ?? '')));
         }
 
-        // Resultados de cálculo: mostra todas as casas significativas (mínimo 2, até 10)
+        // Exibição dos resultados arredondada em centavos; a conta por trás usa a precisão total
         function formatBRL(num) {
             const val = roundMoney(num);
-            return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: CASAS_DECIMAIS_CALCULO });
+            return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         function formatQtyBR(num) {
