@@ -565,7 +565,7 @@
         <button type="button" class="module-btn" data-module="dispensas" onclick="setModule('dispensas')">📄 Dispensas<small>Art. 75, I e II</small></button>
         <button type="button" class="module-btn" data-module="inexigibilidades" onclick="setModule('inexigibilidades')">⚖️ Inexigibilidades<small>PJ, PF e Locação de Imóvel</small></button>
         <button type="button" class="module-btn" data-module="adesoes" onclick="setModule('adesoes')">🤝 Adesões e Participações<small>Adesão a ARP e Participação (IRP)</small></button>
-        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 18/12/2026 (2)</span>
+        <span class="module-version" title="Se esta data não aparecer, o navegador está mostrando uma versão antiga da página (Ctrl+F5)">Versão 22/12/2026</span>
     </nav>
 
     <div id="mod-dispensas">
@@ -5250,6 +5250,8 @@
                         .sum-box.frozen { background: #f1f5f9; color: #334155; }
                         .sum-box ul { margin: 5px 0 0 16px; padding: 0; }
                         .sum-box li { margin: 2px 0; }
+                        .sum-obs { color: #0f172a; font-size: 9px; }
+                        .auth-box.auth-pend { border-color: #fca5a5; background: #fef2f2; }
                     </style>
                 </head>
                 <body>
@@ -5262,7 +5264,7 @@
                     </div>
                     ${pdfSummaryHTML}
                     ${sectionsHTML}
-                    <div class="auth-box">
+                    <div class="auth-box${formData['autenticacao_vias'] === 'Autenticado' ? '' : ' auth-pend'}">
                         <strong>Obs: Autenticar todas as vias (nome completo e matrícula ou assinatura e carimbo de identificação).</strong><br>
                         Situação da Autenticação: <strong>${escapeHTML(authStatus)}</strong>
                         ${authObs ? `<br><strong>Observação:</strong> ${escapeHTML(authObs)}` : ''}
@@ -5625,26 +5627,37 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
             const d = (record && record.data) || {};
             const s = { ok: 0, nao: 0, venc: 0, ressalva: 0, vazio: 0, alerta: 0, total: 0, itens: [] };
             const today = getNoonToday();
-            const add = (sec, text, value, dateStr) => {
+            const add = (sec, text, value, dateStr, obs) => {
                 const c = dxClassify(value);
                 s[c]++;
                 s.total++;
-                if (c !== 'ok') s.itens.push({ sec, text, value, c });
+                if (c !== 'ok') s.itens.push({ sec, text, value, c, obs: (obs || '').trim() });
                 else if (dateStr && !(ctx && ctx.frozen)) {
                     const end = parseDateBR(dateStr);
                     if (end && (end.getTime() - today.getTime()) / 86400000 <= DX_ALERTA_DIAS) s.alerta++;
                 }
             };
-            fixedChecklistData.forEach((block, si) => block.items.forEach((item, ii) => add(block.section, item.text, d[`s${si}_i${ii}`] || '')));
+            fixedChecklistData.forEach((block, si) => block.items.forEach((item, ii) => add(block.section, item.text, d[`s${si}_i${ii}`] || '', '', d[`s${si}_i${ii}_observation`])));
             (record.habilitacaoBlocos || []).forEach((bloco, bi) => {
                 const sec = `Habilitação — Empresa #${bi + 1}${bloco.empresaNome ? ` (${bloco.empresaNome})` : ''}`;
                 habilitacaoItemsData.forEach((item, ii) => {
                     const raw = (bloco.itens && bloco.itens[ii]) || '';
                     const dt = item.noDate ? '' : ((bloco.datas && bloco.datas[ii]) || '');
-                    add(sec, item.text, item.noDate ? raw : dxEffective(raw, dt, ctx), dt);
+                    add(sec, item.text, item.noDate ? raw : dxEffective(raw, dt, ctx), dt, bloco.observacoes && bloco.observacoes[ii]);
                 });
             });
-            finalSectionData.items.forEach((item, ii) => add(finalSectionData.section, item.text, d[`sFinal_i${ii}`] || ''));
+            finalSectionData.items.forEach((item, ii) => add(finalSectionData.section, item.text, d[`sFinal_i${ii}`] || '', '', d[`sFinal_i${ii}_observation`]));
+            // Autenticação de todas as vias: "Não autenticado", "Autenticado parcialmente" ou sem resposta é pendência
+            const auth = d['autenticacao_vias'] || '';
+            const authSec = 'Autenticação de todas as vias';
+            const authText = 'Autenticar todas as vias (nome completo e matrícula ou assinatura e carimbo de identificação)';
+            s.total++;
+            if (auth === 'Autenticado') s.ok++;
+            else {
+                const c = auth ? 'nao' : 'vazio';
+                s[c]++;
+                s.itens.push({ sec: authSec, text: authText, value: auth, c, label: auth || 'Sem resposta', obs: (d['autenticacao_vias_observation'] || '').trim() });
+            }
             return s;
         }
 
@@ -5685,7 +5698,7 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
             const resumo = `<strong>Resumo:</strong> ${s.ok} ok • ${s.nao} não tem • ${s.venc} vencido(s) • ${s.ressalva} com ressalva • ${s.vazio} sem resposta (total ${s.total})`;
             if (!s.itens.length) return `<div class="sum-box">${resumo}<br>✔ Nenhuma pendência.</div>`;
             const label = { nao: 'Não tem', venc: 'Vencido', ressalva: null, vazio: 'Sem resposta' };
-            const lis = s.itens.map(it => `<li>${escapeHTML(it.sec)} — ${escapeHTML(it.text)}: <strong>${escapeHTML(label[it.c] || it.value)}</strong></li>`).join('');
+            const lis = s.itens.map(it => `<li>${escapeHTML(it.sec)} — ${escapeHTML(it.text)}: <strong>${escapeHTML(it.label || label[it.c] || it.value)}</strong>${it.obs ? `<br><span class="sum-obs"><strong>Obs:</strong> ${escapeHTML(it.obs)}</span>` : ''}</li>`).join('');
             return `<div class="sum-box">${resumo}<br><strong>${pend ? `Pendências (${pend})` : 'Itens com ressalva'}${pend && s.ressalva ? ' e itens com ressalva' : ''}:</strong><ul>${lis}</ul></div>`;
         }
 
@@ -6589,24 +6602,34 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
                     if (!isItemVisible(item, fundamento)) return;
                     s.total++;
                     const v = effectiveValue(item, data, docVals, ctx);
+                    const obs = (data[`${itemKey(item)}_observation`] || '').trim();
                     if (v === 'Tem' || v === 'Fora do estado') {
                         s.tem++;
                         if (!(ctx && ctx.frozen) && statusOfEndDate(getItemEndDate(item, data, docVals)) === 'warning') {
                             s.alerta++;
-                            s.pendentes.push({ section: section.section, text: item.text, situacao: 'Vence em até 3 dias úteis' });
+                            s.pendentes.push({ section: section.section, text: item.text, situacao: 'Vence em até 3 dias úteis', obs });
                         }
                     } else if (v === 'Não tem') {
                         s.naoTem++;
-                        s.pendentes.push({ section: section.section, text: item.text, situacao: 'Não tem' });
+                        s.pendentes.push({ section: section.section, text: item.text, situacao: 'Não tem', obs });
                     } else if (v === 'Vencido') {
                         s.vencido++;
-                        s.pendentes.push({ section: section.section, text: item.text, situacao: 'Vencido' });
+                        s.pendentes.push({ section: section.section, text: item.text, situacao: 'Vencido', obs });
                     } else {
                         s.vazio++;
-                        s.pendentes.push({ section: section.section, text: item.text, situacao: 'Sem resposta' });
+                        s.pendentes.push({ section: section.section, text: item.text, situacao: 'Sem resposta', obs });
                     }
                 });
             });
+            // Autenticação de todas as vias: "Não autenticado", "Autenticado parcialmente" ou sem resposta é pendência
+            const auth = data.autenticacao_vias || '';
+            const authObs = (data.autenticacao_vias_observation || '').trim();
+            const authSec = 'Autenticação de todas as vias';
+            const authText = 'Autenticar todas as vias (nome completo e matrícula ou assinatura e carimbo de identificação)';
+            s.total++;
+            if (auth === 'Autenticado') s.tem++;
+            else if (auth) { s.naoTem++; s.pendentes.push({ section: authSec, text: authText, situacao: auth, obs: authObs }); }
+            else { s.vazio++; s.pendentes.push({ section: authSec, text: authText, situacao: 'Sem resposta', obs: authObs }); }
             return s;
         }
 
@@ -8008,7 +8031,7 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
             }
 
             const pendRows = summary.pendentes.map(p => `
-                <tr><td class="col-doc">${escapeHTML(p.text)}<br><span style="font-size:9px;color:#64748b;">${escapeHTML(p.section)}</span></td>
+                <tr><td class="col-doc">${escapeHTML(p.text)}<br><span style="font-size:9px;color:#64748b;">${escapeHTML(p.section)}</span>${p.obs ? `<br><span style="font-size:9px;color:#0f172a;"><strong>Obs:</strong> ${escapeHTML(p.obs)}</span>` : ''}</td>
                 <td class="col-sit"><strong>${escapeHTML(p.situacao)}</strong></td></tr>`).join('');
             const summaryHTML = `
                 <div class="summary">
@@ -8061,6 +8084,7 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
                         .summary .ok strong { color: #15803d; } .summary .bad strong { color: #b91c1c; } .summary .warn strong { color: #b45309; }
                         .all-ok { border: 1px solid #86efac; background: #f0fdf4; color: #14532d; padding: 8px 10px; border-radius: 4px; font-weight: bold; margin-bottom: 6px; }
                         .auth-box { margin-top: 15px; border: 1px solid #cbd5e1; background: #f8fafc; padding: 8px 10px; border-radius: 4px; font-size: 10px; }
+                        .auth-box.auth-pend { border-color: #fca5a5; background: #fef2f2; }
                         .footer { margin-top: 20px; font-size: 9px; color: #64748b; border-top: 1px solid #cbd5e1; padding-top: 6px; }
                     </style>
                 </head>
@@ -8075,7 +8099,7 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
                     </div>
                     ${summaryHTML}
                     ${sectionsHTML}
-                    <div class="auth-box">
+                    <div class="auth-box${formData['autenticacao_vias'] === 'Autenticado' ? '' : ' auth-pend'}">
                         <strong>Obs: Autenticar todas as vias (nome completo e matrícula ou assinatura e carimbo de identificação).</strong><br>
                         Situação da Autenticação: <strong>${escapeHTML(authStatus)}</strong>
                         ${authObs ? `<br><strong>Observação:</strong> ${escapeHTML(authObs)}` : ''}
@@ -8229,6 +8253,9 @@ Registros com o mesmo identificador serão SUBSTITUÍDOS pela versão do arquivo
         }
 
         renderBackupHint();
+
+        // O resumo de pendências também acompanha a autenticação de todas as vias
+        document.querySelectorAll('input[name="px_autenticacao_vias"]').forEach(r => r.addEventListener('click', () => setTimeout(updatePendingSummary, 0)));
 
         Object.assign(PX, { switchChecklist, setStatusFilter, renderHistory, toggleProtocoloObs, toggleAuthObs, saveData, clearForm, closeDotacaoModal, addDotacao, removeDotacao, maskCurrencyInput, closeAddQuoteModal, maskDateInput, completeDateYear, setQuoteMode, addQuote, openAddQuoteModal, removeQuote, printQuotesReportPDF, closeQuotesReportModal, closeDocValidityModal, updateDocValidityPreview, clearDocValidity, saveDocValidity, setModule, exportHistoryJSON, importHistoryToFirebase });
         })();
